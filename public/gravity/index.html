@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>gravity: Run large models on consumer hardware | astro-weights</title>
+<meta name="description" content="gravity: llama.cpp fork by astro-weights. Pinned files, eval mode, strict lora lists, and a receipt with every answer.">
+<link rel="canonical" href="https://astro-weights.dev/gravity/">
+<meta name="theme-color" content="#0D1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="astro-weights">
+<meta property="og:title" content="gravity: Run large models on consumer hardware">
+<meta property="og:description" content="llama.cpp fork by astro-weights. Pinned files, eval mode, strict lora lists, and a receipt with every answer.">
+<meta property="og:url" content="https://astro-weights.dev/gravity/">
+<meta property="og:image" content="https://astro-weights.dev/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Same consent-gated Google Tag Manager as the home page; one choice in localStorage "/.__consent" covers the site.
+  try { if ((JSON.parse(localStorage.getItem('/.__consent')) || {}).analytics) { window.dataLayer = []; var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRNWLJXF'; document.head.appendChild(s); } } catch (e) {}
+</script>
+<link rel="icon" href="/docs/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/gravity/style.css">
+</head>
+<body style="--w:.75">
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="scene" id="scene" aria-hidden="true">
+      <!-- no-JS / no-WebGL picture. Hidden once the canvas draws. -->
+      <svg class="fb" viewBox="-600 -350 1200 700" focusable="false">
+        <path d="M-310 -50A310 220 0 0 1 310 -50" fill="none" stroke="#8A5CF5" stroke-width="100"/>
+        <ellipse cy="-30" rx="225" ry="150" fill="#0D1117" stroke="#FFA70B" stroke-width="12"/>
+        <path d="M-400 30A400 82 0 0 0 400 30" fill="none" stroke="#8A5CF5" stroke-width="110"/>
+      </svg>
+      <canvas class="cv"></canvas>
+      <div class="tiles">
+        <span class="tile">Qwen3.8-27B</span><span class="tile tile--a">qwen3.8-27B-terse</span><span class="tile">Qwen3.5-9B</span>
+        <span class="tile">model.gguf</span><span class="tile tile--a">qwen3.5-9B-terse</span><span class="tile">gemma-4-E4B-it</span>
+        <span class="tile tile--a">gemma-4-E4B-terse</span><span class="tile tile--a">adapter.gguf</span>
+      </div>
+      <div class="wm">gravity</div>
+      <button class="pp" type="button" aria-label="Pause motion" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true"><g class="i-pause"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></g><path class="i-play" d="M7 5l12 7-12 7z"/></svg>
+      </button>
+    </div>
+    <a class="badge" href="/"><img src="/docs/assets/logo.svg" alt="" width="24" height="24">by astro-weights</a>
+    <div class="hero__foot wrap">
+      <h1 id="h1"><span class="vh">gravity: </span>Run <span class="lg">large</span> models on consumer hardware.</h1>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://github.com/astro-weights/gravity">GitHub</a>
+        <a class="btn btn--ghost" href="/">astro-weights</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="adds">
+    <h2 id="adds">What gravity adds</h2>
+    <dl class="adds">
+      <div><dt>Pinned files</dt><dd>Point it at the wrong model or adapter file and the server stops.</dd></div>
+      <div><dt>Eval mode</dt><dd>One slot, no prompt cache, every adapter starts at strength 0.</dd></div>
+      <div><dt>Strict lora lists</dt><dd>A bad entry in the lora list gets HTTP 400.</dd></div>
+      <div><dt>Receipt</dt><dd>Every answer reports the adapter's strength and sha256.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap sec num" aria-label="The one number">
+    <p class="num__n">20 of 20</p>
+    <p class="num__c">base-arm answers reran byte-identical in eval mode, on our test model, Mac (Metal) and Linux (CUDA)</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="todo">
+    <h2 id="todo">Not built yet</h2>
+    <ul class="todo">
+      <li>Running models larger than memory, streamed from disk.</li>
+      <li>One-command install.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p class="foot__lead">Not a speed race. No telemetry.</p>
+  <p>MIT licence. Follows upstream llama.cpp. <a href="/">astro-weights</a> · <a href="/privacy/">Privacy</a></p>
+  <p class="foot__credit">Logo based on Noto Emoji, Copyright Google LLC, Apache-2.0.</p>
+</div></footer>
+
+<script type="module" src="/gravity/main.js"></script>
+</body>
+</html>

@@ -33,6 +33,10 @@ Python library. Agent proposes small low-rank edits to open LLM weights; edits t
 
 - [Gate results](https://astro-weights.dev/results/): one row per gated edit
 
+## gravity
+
+- [gravity](https://astro-weights.dev/gravity/): llama.cpp fork for eval runs: pinned files, eval mode, strict lora lists, receipt per answer
+
 ## Blog
 
 - [Blog](https://astro-weights.dev/blog/): research, release, how-to posts
@@ -40,5 +44,6 @@ Python library. Agent proposes small low-rank edits to open LLM weights; edits t
 ## Source
 
 - [GitHub](https://github.com/astro-weights/astro-weights)
+- [gravity on GitHub](https://github.com/astro-weights/gravity)
 - [PyPI](https://pypi.org/project/astro-weights/)
 - [Changelog](https://github.com/astro-weights/astro-weights/blob/main/CHANGELOG.md)
