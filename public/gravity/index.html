@@ -60,17 +60,43 @@
 
   <section class="wrap sec" aria-labelledby="adds">
     <h2 id="adds">What gravity adds</h2>
-    <dl class="adds">
-      <div><dt>Pinned files</dt><dd>Point it at the wrong model or adapter file and the server stops.</dd></div>
-      <div><dt>Eval mode</dt><dd>One slot, no prompt cache, every adapter starts at strength 0.</dd></div>
-      <div><dt>Strict lora lists</dt><dd>A bad entry in the lora list gets HTTP 400.</dd></div>
-      <div><dt>Receipt</dt><dd>Every answer reports the adapter's strength and sha256.</dd></div>
+    <dl class="card rows">
+      <div><dt>Pinned files <code class="chip">--model-sha256</code></dt><dd>Wrong model or adapter file: the server stops.</dd></div>
+      <div><dt>Eval mode <code class="chip">--eval-mode</code></dt><dd>One slot, no prompt cache, every adapter starts at strength 0.</dd></div>
+      <div><dt>Strict lora lists <code class="chip">HTTP 400</code></dt><dd>A bad lora entry is refused, not ignored.</dd></div>
+      <div><dt>Receipt <code class="chip">"gravity": {}</code></dt><dd>Every answer reports each adapter's strength and sha256.</dd></div>
     </dl>
   </section>
 
-  <section class="wrap sec num" aria-label="The one number">
-    <p class="num__n">20 of 20</p>
-    <p class="num__c">base-arm answers reran byte-identical in eval mode, on our test model, Mac (Metal) and Linux (CUDA)</p>
+  <section class="wrap sec split" aria-labelledby="rc">
+    <div class="num">
+      <p class="num__n">20 of 20</p>
+      <p class="num__c">base-arm answers reran byte-identical in eval mode, on our test model, Mac (Metal) and Linux (CUDA)</p>
+    </div>
+    <figure class="card code">
+      <figcaption id="rc">Receipt, on every answer</figcaption>
+<pre><code>"gravity": {
+  "eval_mode": true,
+  "model_sha256": "…",
+  "lora": [{ "id": 0, "scale": 0, "sha256": "…" }],
+  "seed": 0,
+  "temperature": 0,
+  "filled": ["seed", "temperature", …]
+}</code></pre>
+    </figure>
+  </section>
+
+  <section class="wrap sec split" aria-labelledby="build">
+    <div>
+      <h2 id="build">Build from source</h2>
+      <p class="dim">Linux and macOS. <a href="https://github.com/astro-weights/gravity#build">Other backends</a></p>
+    </div>
+    <figure class="card code">
+<pre><code>git clone https://github.com/astro-weights/gravity
+cd gravity
+cmake -B build -DGGML_NATIVE=OFF -DLLAMA_USE_PREBUILT_UI=OFF
+cmake --build build --config Release</code></pre>
+    </figure>
   </section>
 
   <section class="wrap sec" aria-labelledby="todo">
