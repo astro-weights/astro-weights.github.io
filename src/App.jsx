@@ -457,13 +457,10 @@ export default function App() {
       <header className={'top' + (hub || res ? ' top--hub' : '')}>
         <a className="word" href={hub || res ? '/' : '#drift'}>astro-weights</a>
         <nav aria-label="Main">
-          <a className="nav-d" href={DOCS}>Docs</a>
-          <a href="/adapters/" aria-current={hub ? (location.pathname === '/adapters/' ? 'page' : 'true') : undefined}>Adapters</a>
-          <a className="nav-x" href="/results/" aria-current={res ? 'page' : undefined}>Results</a>
-          <a className="nav-x" href={BLOG}>Blog</a>
-          <a className="nav-x" href={GRAVITY}>gravity</a>
+          <a href={GRAVITY}>gravity</a>
+          <a href={DOCS}>Docs</a>
+          <a href={BLOG}>Blog</a>
           <a href={GITHUB}>GitHub</a>
-          <a className="nav-x" href={PYPI}>PyPI</a>
         </nav>
       </header>
       {hub ? <Hub /> : res ? <Verdicts /> : (
