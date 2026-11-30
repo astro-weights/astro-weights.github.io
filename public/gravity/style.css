@@ -339,10 +339,11 @@ summary { cursor: pointer; border-bottom: 0; } details[open] summary { border-bo
 .foot__legal a { color: var(--link); }
 
 /* phone: chips and code wrap instead of cropping */
-@media (max-width: 859px) { .install code { white-space: normal; overflow-wrap: anywhere; padding-top: 12px; padding-bottom: 12px; } .code pre { white-space: pre-wrap; overflow-wrap: anywhere; } }
+@media (max-width: 859px) { .install code { display: block; white-space: normal; padding-top: 12px; padding-bottom: 12px; } .code pre { white-space: pre-wrap; overflow-wrap: anywhere; } }
 @media (max-width: 639px) { .code pre { font-size: 0.78rem; padding: 16px; } } /* main .code on phones */
 .top--hub { background: var(--space); } /* opaque: big headings no longer ghost through on scroll */
 /* hero text centred under the singularity (user call 2026-11-29, overrides parity row: main hero is left-aligned) */
 .hero__foot { text-align: center; } .hero__foot h1 { text-wrap: balance; } .hero__foot .lede { margin-left: auto; margin-right: auto; } .hero__foot .actions { justify-content: center; }
 .hero__foot .install code { text-align: left; }
 @media (max-width: 859px) { .hero__foot .actions, .hero__foot .install { max-width: 30rem; margin-left: auto; margin-right: auto; } }
+.nw { white-space: nowrap; } /* brew chip wraps after "install", never inside the tap name */
