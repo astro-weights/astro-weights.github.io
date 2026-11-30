@@ -30,4 +30,4 @@ for arm, scale in [("base", 0), ("edit", 1)]:
 check_headers(headers["base"], headers["edit"], arm_keys=["lora"])
 ```
 
-Then `astro-weights eval base-http.jsonl edit-http.jsonl --ignore-header`. Each response also has `gravity.lora[].scale` and the sha256 values, so you can check after the fact that the arms ran as intended. See the astro-weights docs (`docs/how-to/run-eval.md`) for the rest of the runner.
+Then run `astro-weights eval base-http.jsonl edit-http.jsonl --ignore-header`. Each response also has `gravity.lora[].scale` and the sha256 values, so you can check after the fact that the arms ran as intended. See the astro-weights docs (`docs/how-to/run-eval.md`) for the rest of the runner.

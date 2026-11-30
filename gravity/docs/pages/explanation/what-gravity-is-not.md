@@ -1,8 +1,8 @@
 # What gravity is not
 
-- **Not a speed race.** We don't compete on tokens per second. If an adapter result can't be checked, it doesn't count.
-- **No telemetry.** gravity sends nothing anywhere by default.
-- **Adapters first.** Features that make adapters safer to run and easier to measure come before everything else.
+- Not a speed race. We don't compete on tokens per second. If an adapter result can't be checked, it doesn't count.
+- No telemetry. gravity sends nothing anywhere by default.
+- Adapters first. Features that make adapters safer to run and easier to measure come before everything else.
 
 gravity follows upstream llama.cpp releases (currently v1.0.0) and keeps its MIT licence.
 

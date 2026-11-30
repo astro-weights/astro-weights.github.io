@@ -16,7 +16,7 @@ The formula conflicts with Homebrew's `llama.cpp`, because both install `llama-s
 curl -fsSL https://raw.githubusercontent.com/astro-weights/gravity/main/scripts/install.sh | sh
 ```
 
-The script checks the sha256, installs to `~/.local/bin` and never uses sudo. `GRAVITY_PREFIX` changes the prefix and `GRAVITY_VERSION` the release.
+The script checks the sha256, installs to `~/.local/bin` and never uses sudo. `GRAVITY_PREFIX` sets the install prefix and `GRAVITY_VERSION` sets the release.
 
 ## Tarball
 

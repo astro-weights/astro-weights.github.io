@@ -1,7 +1,7 @@
 # Upstream base and licence
 
 - Base: llama.cpp `v1.0.0`, commit `b1b770d90d94`.
-- Move the base only to an upstream `v*` release, at most once a month, each move its own pull request.
+- Move the base only to an upstream `v*` release, at most once a month, and make each move its own pull request.
 - gravity's changes stay as separate commits on top of the base.
 
 Details: [UPSTREAM.md](https://github.com/astro-weights/gravity/blob/main/UPSTREAM.md).

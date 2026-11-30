@@ -1,6 +1,6 @@
 # Build from source
 
-Linux and macOS, from source. Same commands as gravity's CI.
+These steps build gravity on Linux and macOS. They are the same commands gravity's CI runs.
 
 ```bash
 git clone https://github.com/astro-weights/gravity
@@ -14,7 +14,7 @@ cmake -B build -DGGML_NATIVE=OFF -DLLAMA_USE_PREBUILT_UI=OFF
 cmake --build build --config Release -j "$(nproc)"
 ```
 
-macOS (Apple silicon, Metal is on by default; the flag below is what CI sets):
+macOS on Apple silicon (Metal is on by default; `-DGGML_METAL=ON` is what CI sets):
 
 ```bash
 cmake -B build -DGGML_NATIVE=OFF -DGGML_METAL=ON -DLLAMA_USE_PREBUILT_UI=OFF

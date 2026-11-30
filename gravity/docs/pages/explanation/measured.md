@@ -1,6 +1,6 @@
 # Measured
 
-From GR1, our noise-floor test. Model: Qwen3.5-9B Q4_K_M. Machine: Apple M3 Pro (Metal). Base arm only, 20 MATH-500 confirm items, card sampling with seed 0, token cap 1024. This tests determinism, not accuracy.
+From GR1, our noise-floor test, which checks whether the same server gives the same answers twice. Model: Qwen3.5-9B Q4_K_M. Machine: Apple M3 Pro (Metal). Base arm only, 20 MATH-500 confirm items, card sampling with seed 0, token cap 1024. This tests determinism, not accuracy.
 
 | Server | Comparison | Byte-identical answers |
 |---|---|---|
@@ -27,7 +27,7 @@ One Mac, one model, one prompt. A measurement, not a speed claim.
 - Prompt "Once upon a time", 128 tokens out, context 4096, seed 1, temperature 0.
 - Warm runs only. Cold start is not run yet.
 - Cache and stream gave the same output text (sha256 `72859f9a`). Stock gave different text: experts on the CPU take a different numeric path.
-- The size bar on the gravity page compares file size with installed memory. It is not memory in use.
+- The size bar on the [gravity page](https://astro-weights.dev/gravity/) compares file size with installed memory. It is not memory in use.
 
 ```bash
 llama-completion -m Qwen3-VL-30B-A3B-Instruct-UD-Q4_K_XL.gguf \
@@ -36,6 +36,6 @@ llama-completion -m Qwen3-VL-30B-A3B-Instruct-UD-Q4_K_XL.gguf \
   --moe-cache-mib 4096 --gravity-stream
 ```
 
-Cache arm: drop `--gravity-stream`. Stock arm: drop the last line. Script: `scripts/gravity-bench.py`.
+Cache arm: drop `--gravity-stream`. Stock arm: drop the last line (`--moe-cache-mib 4096 --gravity-stream`). Script: [`scripts/gravity-bench.py`](https://github.com/astro-weights/gravity/blob/main/scripts/gravity-bench.py).
 
 Not run yet: cold start, a model larger than memory, other machines.
