@@ -55,6 +55,8 @@ fi
 GD=$PWD/gravity/docs
 rm -rf "$GD/overrides"
 cp -R "$LIB/overrides" "$GD/overrides"
+# gravity card, not the library one, in link previews (/gravity/social-preview.png)
+sed -i.bak 's#astro-weights.dev/social-preview.png#astro-weights.dev/gravity/social-preview.png#' "$GD/overrides/main.html" && rm "$GD/overrides/main.html.bak"
 cp "$LIB/docs/assets/brand.css" "$LIB/docs/assets/logo.svg" "$GD/pages/assets/"
 (cd "$LIB" && uv run --only-group docs zensical build -f "$GD/zensical.toml" --strict --clean)
 
@@ -148,6 +150,7 @@ for f in sitemap.xml robots.txt llms.txt; do
 done
 grep -q "<loc>$DOMAIN/adapters/</loc>" _site/sitemap.xml || { echo "sitemap.xml lacks adapter URLs" >&2; exit 1; }
 grep -q "<loc>$DOMAIN/gravity/docs/</loc>" _site/sitemap.xml || { echo "sitemap.xml lacks gravity docs URLs" >&2; exit 1; }
+grep -q "/gravity/social-preview.png" _site/gravity/docs/index.html || { echo "gravity docs lack gravity link-preview card" >&2; exit 1; }
 grep -q "<loc>$DOMAIN/docs/</loc>" _site/sitemap.xml || { echo "sitemap.xml lacks docs URLs" >&2; exit 1; }
 if [ -n "$BLOG" ]; then
   grep -q "<loc>$DOMAIN/blog/" _site/sitemap.xml || { echo "sitemap.xml lacks blog URLs" >&2; exit 1; }
