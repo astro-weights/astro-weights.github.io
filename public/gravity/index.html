@@ -26,9 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&amp;display=swap">
 <link rel="stylesheet" href="/gravity/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body style="--w:.75">
-<header class="wrap nav"><a class="brand" href="/gravity/">gravity</a><a href="#models">Models</a><a href="#bench">Benchmarks</a><a href="https://github.com/astro-weights/gravity">GitHub</a></header><main>  <section class="hero" aria-labelledby="h1">
+<header class="wrap nav"><a class="brand" href="/gravity/">gravity</a><a href="#bench">Benchmark</a><a href="#models">Adapters</a></header><main>  <section class="hero" aria-labelledby="h1">
     <div class="scene" id="scene" aria-hidden="true">
       <!-- no-JS / no-WebGL picture. Hidden once the canvas draws. -->
       <svg class="fb" viewBox="-600 -350 1200 700" focusable="false">
@@ -50,35 +51,66 @@
     <a class="badge" href="/"><img src="/docs/assets/logo.svg" alt="" width="24" height="24">by astro-weights</a>
     <div class="hero__foot wrap">
       <h1 id="h1"><span class="vh">gravity: </span>run <span class="lg">large</span> models on consumer hardware.</h1>
-      <div class="actions"><a class="btn btn--primary" href="https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.0/gravity-0.1.0-macos-arm64.tar.gz"><svg class="os" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a><a class="btn btn--ghost" href="#build">Build from source</a><a class="btn btn--ghost" href="https://github.com/astro-weights/gravity">GitHub</a></div><p class="meta">macOS arm64 first · 15.4 MB · MIT · No telemetry</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.0/gravity-0.1.0-macos-arm64.tar.gz"><svg class="os" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a><a class="btn btn--ghost" href="https://github.com/astro-weights/gravity">GitHub</a></div><p class="meta">macOS arm64 · 15.4 MB</p>
     </div>
   </section>
 
-<section class="wrap sec split" id="bench" aria-labelledby="bh"><div><h2 id="bh">Measured on one Mac</h2><p class="lede">One Mac, one model, one prompt. A measurement, not a speed claim.</p><ol class="card steps">
-<li><div><b>Same commit, same flags</b><br><span>Every arm runs one build with one argument list.</span></div></li>
-<li><div><b>Pinned file</b><br><span>The model's sha256 is in the result header.</span></div></li>
-<li><div><b>Three runs, median shown</b><br><span>These rows are warm runs. Cold start is not run yet.</span></div></li>
-<li><div><b>Output text hashed</b><br><span>Cache and stream gave the same sha256 (72859f9a).</span></div></li>
-<li><div><b>Receipt</b><br><span>In eval mode each answer names the files, strengths and settings that made it.</span></div></li>
-</ol></div><div><div class="card"><div class="bars" style="--max:12.51"><h3>Qwen3-VL-30B, 17.7 GB <span class="on">on</span> Mac M3 Pro, 18 GB · Metal</h3><div class="bar" style="--v:8.15"><span>stock</span><i></i><b>8.15</b></div><div class="bar" style="--v:3.88"><span>cache</span><i></i><b>3.88</b></div><div class="bar best" style="--v:12.51"><span>stream</span><i></i><b>12.51</b></div></div></div><p class="cap">Decode tokens per second, median of 3 runs, warm · Qwen3-VL-30B-A3B UD-Q4_K_XL (17.7 GB, sha256 9874db2e…) · one prompt, 128 tokens out · context 4096 · seed 1, temp 0 · gravity 9341a670e · stock = experts in host memory, cache = <span class="mono">--moe-cache-mib</span>, stream = <span class="mono">--gravity-stream</span></p><ul class="card weak">
-<li><b>Prompt processing is slow.</b> <span class="dim">5.34 to 5.60 tokens per second with stream, 1.81 to 2.17 stock, 0.90 to 0.96 cache.</span></li>
-<li><b>Cache is slower than stock here.</b> <span class="dim">3.88 against 8.15 tokens per second.</span></li>
-<li><b>Not run yet.</b> <span class="dim">Cold start. A model larger than memory. Other machines.</span></li>
-</ul></div></section><section class="wrap sec" aria-labelledby="adds"><h2 id="adds">What gravity adds</h2><div class="grid2"><div class="card pad"><h3>Pinned files</h3><p>Wrong model or adapter file: the server stops.</p><code class="chip">--model-sha256</code></div><div class="card pad"><h3>Eval mode</h3><p>One slot, no prompt cache, every adapter starts at strength 0.</p><code class="chip">--eval-mode</code></div><div class="card pad"><h3>Strict lora lists</h3><p>A bad lora entry is refused, not ignored.</p><code class="chip">HTTP 400</code></div><div class="card pad"><h3>Receipt</h3><p>Every answer reports each adapter's strength and sha256.</p><code class="chip">"gravity": {}</code></div></div></section><section class="wrap sec split" aria-labelledby="det"><div><h2 id="det">Same answer, every run</h2><p class="lede">Stock llama.cpp with 4 parallel slots matched 3 of 20 answers. gravity eval mode matched 20.</p></div><div><div class="card"><div class="bars" style="--max:20"><h3>Answers byte-identical on rerun, of 20</h3><div class="bar best" style="--v:20"><span>gravity</span><i></i><b>20 of 20</b></div><div class="bar best" style="--v:20"><span>stock, 1 slot</span><i></i><b>20 of 20</b></div><div class="bar" style="--v:3"><span>stock, 4 slots</span><i></i><b>3 of 20</b></div></div></div><p class="cap">Qwen3.5-9B Q4_K_M · 20 MATH-500 items, base arm · cap 1024 tokens · seed 0 · Apple M3 Pro (Metal) · stock = llama.cpp b12359 · gravity in eval mode, also 20 of 20 on Linux (CUDA)</p></div></section><section class="wrap sec" aria-labelledby="models"><h2 id="models">A model for the GPU you have</h2><p class=lede>Small adapters, measured against their base.</p><div class="grid2"><div class="card pad"><h3>qwen3.8-27B-terse</h3><p>on Qwen3.8-27B</p><p style="margin-top:12px"><span class="v v--na">before gate</span> &nbsp;<b style=color:var(--text)>−33.8%</b> tokens, n=244</p><p class="cap">PEFT, vLLM · <a href="https://huggingface.co/glitch401/qwen3.8-27B-terse">Hugging Face</a></p></div><div class="card pad"><h3>qwen3.5-9B-terse</h3><p>on Qwen3.5-9B</p><p style="margin-top:12px"><span class="v v--na">before gate</span> &nbsp;<b style=color:var(--text)>−10.5%</b> tokens, n=244</p><p class="cap">gravity ready · <a href="https://huggingface.co/glitch401/qwen3.5-9B-terse">Hugging Face</a></p></div><div class="card pad"><h3>gemma-4-E4B-terse</h3><p>on gemma-4-E4B-it</p><p style="margin-top:12px"><span class="v v--ok">confirmed</span> &nbsp;</p><p class="cap">PEFT · <a href="https://huggingface.co/glitch401/gemma-4-E4B-terse">Hugging Face</a></p></div><div class="card pad"><h3>granite-4.2-8b-terse</h3><p>on granite-4.2-8b</p><p class="cap">PEFT · <a href="https://huggingface.co/glitch401/granite-4.2-8b-terse">Hugging Face</a></p></div></div><p class="cap">Token and accuracy change against the unedited base, MATH-500 confirm split, paired. Unofficial community adapters, not affiliated with the base model makers.</p></section><section class="wrap sec end" id="get" aria-labelledby="bd"><h2 id="bd">Run it on your Mac</h2><div class="actions"><a class="btn btn--primary" href="https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.0/gravity-0.1.0-macos-arm64.tar.gz"><svg class="os" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a><a class="btn btn--primary" href="https://github.com/astro-weights/gravity">GitHub</a></div><ul class="soon" aria-label="Coming install commands">
-<li class="live"><code>brew install astro-weights/tap/gravity</code><br><span>Have Homebrew llama.cpp? Both install <code>llama-server</code>. Run <code>brew uninstall llama.cpp</code> first.</span></li>
-<li><code>curl -fsSL … | sh</code><small>soon</small></li>
+<section class="wrap sec" id="bench" aria-labelledby="bh">
+<h2 id="bh">Qwen3-VL-30B, 17.7 GB <span class="on">on a</span> Mac M3 Pro, 18 GB</h2>
+<div class="split top"><div><div class="card">
+<div class="bars"><div class="fit" role="img" aria-label="Model file, 17.7 GB, drawn to scale inside 18 GB of installed memory"><i style="width:91.7%"></i></div>
+<p class="fitl"><span><b>17.7 GB</b> model file</span><span>memory <b>18 GB</b></span></p></div>
+<div class="bars" style="--max:12.51"><h3>Generation, tokens per second</h3><div class="bar" style="--v:8.15"><span>stock</span><i></i><b>8.15</b></div><div class="bar" style="--v:3.88"><span>cache</span><i></i><b>3.88</b></div><div class="bar best" style="--v:12.51"><span>stream</span><i></i><b>12.51</b></div></div>
+<div class="bars" style="--max:5.6"><h3>Prompt processing, tokens per second</h3><div class="bar rg" style="--v:2.17;--lo:1.81"><span>stock</span><i></i><b>1.81 to 2.17</b></div><div class="bar rg" style="--v:0.96;--lo:0.90"><span>cache</span><i></i><b>0.90 to 0.96</b></div><div class="bar rg best" style="--v:5.60;--lo:5.34"><span>stream</span><i></i><b>5.34 to 5.60</b></div></div>
+</div><p class="cap">3 warm runs, one prompt. Not a speed claim. <a href="https://github.com/astro-weights/gravity#measured">Method</a></p></div>
+<div><div class="card moe"><div class="u" role="img" aria-label="30 blocks, one per billion parameters; 3 are lit"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p>30B parameters. About 3B used per token.</p></div>
+<figure class="card code"><figcaption><a href="https://github.com/astro-weights/gravity/blob/main/scripts/gravity-bench.py">gravity-bench.py</a></figcaption>
+<pre><code>llama-completion -m Qwen3-VL-30B-A3B-Instruct-UD-Q4_K_XL.gguf \
+  -p "Once upon a time" -n 128 --seed 1 --temp 0 -c 4096 \
+  -ngl 99 -cmoe -fit off --no-repack \
+  --moe-cache-mib 4096 --gravity-stream</code></pre></figure>
+<p class="cap">Not run yet: cold start, a model larger than memory, other machines.</p></div></div>
+</section>
+
+<section class="wrap sec"><div class="split top">
+<div><h2 id="adds">What gravity adds</h2>
+<dl class="card rows" aria-labelledby="adds">
+<div><dt>Pinned files <code class="chip">--model-sha256</code></dt><dd>Wrong file, the server stops.</dd></div>
+<div><dt>Eval mode <code class="chip">--eval-mode</code></dt><dd>One slot, no cache, adapters at 0.</dd></div>
+<div><dt>Strict lora lists <code class="chip">HTTP 400</code></dt><dd>A bad entry is refused.</dd></div>
+<div><dt>Receipt <code class="chip">"gravity": {}</code></dt><dd>Strength and sha256 on every answer.</dd></div>
+</dl></div>
+<div><h2 id="det">Same answer, every run</h2>
+<div class="card"><div class="bars" style="--max:20"><h3>Answers identical on rerun</h3><div class="bar best" style="--v:20"><span>gravity</span><i></i><b>20 of 20</b></div><div class="bar" style="--v:20"><span>stock, 1 slot</span><i></i><b>20 of 20</b></div><div class="bar" style="--v:3"><span>stock, 4 slots</span><i></i><b>3 of 20</b></div></div></div>
+<p class="cap">Qwen3.5-9B · 20 prompts · Mac M3 Pro. <a href="https://github.com/astro-weights/gravity#measured">Method</a></p></div>
+</div></section>
+
+<section class="wrap sec" aria-labelledby="models"><h2 id="models">Adapters</h2>
+<ul class="card rows list">
+<li><a href="https://huggingface.co/glitch401/qwen3.8-27B-terse">qwen3.8-27B-terse</a><span>Qwen3.8-27B</span><b>−33.8% tokens</b></li>
+<li><a href="https://huggingface.co/glitch401/qwen3.5-9B-terse">qwen3.5-9B-terse</a><span>Qwen3.5-9B · runs on gravity</span><b>−10.5% tokens</b></li>
+<li><a href="https://huggingface.co/glitch401/gemma-4-E4B-terse">gemma-4-E4B-terse</a><span>gemma-4-E4B-it</span></li>
+<li><a href="https://huggingface.co/glitch401/granite-4.2-8b-terse">granite-4.2-8b-terse</a><span>granite-4.2-8b</span></li>
 </ul>
-<figure class="card code"><figcaption>gravity 0.1.0 · Apple silicon · unsigned</figcaption>
+<p class="cap">Against the base model, MATH-500, n=244. Unofficial community adapters, not affiliated with the base model makers.</p></section>
+
+<section class="wrap sec end" id="get" aria-labelledby="bd"><h2 id="bd">Run it on your Mac</h2>
+<div class="actions"><a class="btn btn--primary" href="https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.0/gravity-0.1.0-macos-arm64.tar.gz"><svg class="os" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a><a class="btn btn--ghost" href="https://github.com/astro-weights/gravity">GitHub</a></div>
+<figure class="card code"><figcaption>Homebrew · uninstall Homebrew llama.cpp first</figcaption>
+<pre><code>brew install astro-weights/tap/gravity</code></pre></figure>
+<figure class="card code"><figcaption>Download · Apple silicon · unsigned</figcaption>
 <pre><code>tar xzf gravity-0.1.0-macos-arm64.tar.gz
-<span class="d"># downloaded with a browser? clear the quarantine flag first</span>
 xattr -dr com.apple.quarantine gravity-0.1.0-macos-arm64
 gravity-0.1.0-macos-arm64/bin/llama-server -m model.gguf</code></pre></figure>
-<p class="cap sha">sha256 <span class="mono">24d22ad81e161612631c05725c1a6e288010bbefbe5a09e8560376c75f635a76</span><br>macOS arm64 first. No Windows or Linux download yet.</p>
-<figure class="card code" id="build" style="margin-top:32px"><figcaption>Or build from source · macOS, Apple silicon</figcaption>
+<p class="cap sha">sha256 <span class="mono">24d22ad81e161612631c05725c1a6e288010bbefbe5a09e8560376c75f635a76</span></p>
+<details class="card code" id="build"><summary>Build from source</summary>
 <pre><code>git clone https://github.com/astro-weights/gravity
 cd gravity
 cmake -B build -DGGML_NATIVE=OFF -DGGML_METAL=ON -DLLAMA_USE_PREBUILT_UI=OFF
-cmake --build build --config Release -j "$(sysctl -n hw.ncpu)"</code></pre></figure></section><section class="wrap sec" aria-labelledby="todo"><h2 id="todo">Not built yet</h2><ul class="todo"><li>Running models larger than memory, streamed from disk.</li></ul></section></main>
+cmake --build build --config Release -j "$(sysctl -n hw.ncpu)"</code></pre></details>
+</section>
+</main>
 <footer class="foot"><div class="wrap">
   <p class="foot__lead">Not a speed race. No telemetry.</p>
   <p>MIT licence. Follows upstream llama.cpp. <a href="/">astro-weights</a> · <a href="/privacy/">Privacy</a></p>
