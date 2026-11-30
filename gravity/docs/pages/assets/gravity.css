@@ -1,19 +1,26 @@
-/* Loaded after the library brand.css: swaps its star field for a ring system. */
-[data-md-color-scheme="slate"]::before { background: none; }
+/* Loaded after the library brand.css: keeps its star field (::before) and adds the ring system on top (::after). */
 /* gravity: one fixed layer behind the page, dark scheme only. A lensed ring system sits low in the right corner:
    dark hole, one gold photon ring, flat violet disk bands. Static CSS, no images or JS; text keeps #0D1117 behind it. */
 /* Only where the right gutter is free of body text. */
 @media (min-width: 76.25em) {
-[data-md-color-scheme="slate"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+[data-md-color-scheme="slate"]::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(ellipse min(23vw, 46vmin) 30vmin at 100% 100%,
       #0D1117 0 44%, #FFA70B 44% 46.5%, #0D1117 46.5% 52%,
       rgb(138 92 245 / .55) 52% 62%, #0D1117 62% 64%,
       rgb(168 130 255 / .38) 64% 76%, #0D1117 76% 78%,
       rgb(120 82 238 / .26) 78% 90%, #0D1117 90% 92%,
-      rgb(138 92 245 / .14) 92% 100%, transparent 100%),
-    radial-gradient(ellipse 30vmin 9vmin at 0% 0%, rgb(138 92 245 / .16) 0 60%, transparent 60%);
+      rgb(138 92 245 / .14) 92% 100%, transparent 100%);
 }
 }
-[data-md-color-scheme="slate"] .md-header { background-color: rgb(13 17 23 / 0.85); backdrop-filter: saturate(140%) blur(8px); }
-.md-header__title { text-transform: lowercase; }
+/* Tokens as on astro-weights.dev: flat header with a 1px line, no blur; #A882FF links; #151B24 panels; dim #A4ADBA. */
+[data-md-color-scheme="slate"] { --aw-line: rgb(242 244 248 / .16); --md-default-fg-color--light: #A4ADBA; scrollbar-width: thin; scrollbar-color: var(--aw-line) transparent; }
+[data-md-color-scheme="slate"] .md-header { background-color: rgb(13 17 23 / .92); box-shadow: none; border-bottom: 1px solid var(--aw-line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-md-color-scheme="slate"] .md-header[data-md-state="shadow"] { box-shadow: none; }
+.md-header__title { font-family: var(--aw-display); font-weight: 600; font-size: 1.25rem; letter-spacing: -.01em; text-transform: lowercase; }
+[data-md-color-scheme="slate"] .md-typeset a { color: #A882FF; }
+[data-md-color-scheme="slate"] .md-typeset pre > code,
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details { background-color: #151B24; border: 1px solid var(--aw-line); border-radius: 4px; box-shadow: none; }
+[data-md-color-scheme="slate"] .md-typeset .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset summary { background-color: transparent; font-family: var(--md-code-font-family, monospace); font-size: .75rem; text-transform: lowercase; }
