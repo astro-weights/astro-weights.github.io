@@ -66,6 +66,7 @@ npm ci && npx vite build
 # 3. assemble
 mkdir _site
 cp -R dist/. _site/
+cp -R shared _site/shared  # /gravity/ links /shared/tokens.css + logo.svg unhashed
 mkdir _site/docs
 cp -R "$STABLE/site/." _site/docs/
 mkdir _site/docs/dev
