@@ -220,8 +220,7 @@ html::before { left: 100vw; transform: scale(-1, 1); opacity: .8; }
 .top nav a:hover::after, .foot nav a:hover::after { transform: scaleX(1); }
 .top nav a[aria-current] { color: var(--text); }
 .top nav a[aria-current]::after { transform: scaleX(1); }
-@media (max-width: 859px) { .top nav .nav-x { display: none; } }
-@media (max-width: 419px) { .top .word { white-space: nowrap; } .top nav .nav-d, .top nav .nav-g { display: none; } } /* 390px: wordmark, Adapters, gravity; Docs and GitHub stay in the footer */
+@media (max-width: 419px) { .top .word { white-space: nowrap; } .top nav { gap: 0; margin-right: -6px; } .top nav a { padding: 0 6px; font-size: 0.875rem; } .top nav a::after { left: 6px; right: 6px; } } /* 390px: all four links; Adapters, Results, PyPI in the footer */
 
 /* ---------- scene: full width. --w = black hole width as a share of screen width (set per page).
    Overlay svg: 1000 units = hole width. Box is reserved, so nothing shifts when the shader starts. ---------- */

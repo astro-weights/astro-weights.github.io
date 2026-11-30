@@ -43,7 +43,7 @@ function adapterPages() {
         writeFileSync(dir + path + 'index.html', noindex ? out.replace('</head>', '<meta name="robots" content="noindex">\n</head>') : out)
       }
       // /results/: draft 0.3 page. A run holds verdict.json (library schema v1), gate.json, or both;
-      // "screened out" writes no verdict.json. indexed, in nav and sitemap.
+      // "screened out" writes no verdict.json. indexed, in footer and sitemap.
       const res = JSON.parse(readFileSync(new URL('./src/results.json', import.meta.url), 'utf8'))
       const KEYS = ['verdict', 'backend', 'build', 'config_hash', 'split_manifest_sha256', 'candidates_tried', 'confirm_queries', 'infra_errors', 'footprint', 'schema_version', 'max_new_tokens', 'cap_hit']
       const OPTIONAL = ['schema_version', 'max_new_tokens', 'cap_hit'] // last two from library PR 195; absent in older verdicts

@@ -318,7 +318,7 @@ h1 { font: 600 clamp(2.35rem, 0.9rem + 4.4vw, 5.2rem) / 1.02 var(--display); let
 /* Two alternating states from one focus value (story.js): READ at t = 0, 1, 2 (copy on screen, scene soft and dim), WATCH between
    (copy gone, scene sharp). --o is the copy's opacity, --read the scene's softness (scene.js defocus uniform; CSS only dims, never blurs). */
 @media (max-width: 859px) {
-  .top nav .nav-x, .actions .btn--ghost { display: none; } /* first screen: wordmark + nav, one button; GitHub lives in the nav */
+  .actions .btn--ghost { display: none; } /* first screen: wordmark + nav, one button; GitHub lives in the nav */
   .rail { left: 0; right: 0; top: 0; bottom: auto; padding: 0; } /* thin progress line along the top edge, no chapter links */
   .rail a { display: none; }
   .rail__bar { left: 0; right: 0; bottom: auto; top: 0; height: 2px; }
@@ -591,8 +591,8 @@ h1 { font: 600 clamp(2.35rem, 0.9rem + 4.4vw, 5.2rem) / 1.02 var(--display); let
 .top nav a[aria-current] { color: var(--text); }
 .top nav a[aria-current]::after { transform: scaleX(1); }
 .hub { min-height: 80svh; padding: 40px 0 72px; }
-/* narrow phones: wordmark, Adapters, GitHub. Docs stays reachable from the hero button and the footer. */
-@media (max-width: 419px) { .top .word { white-space: nowrap; } .top nav .nav-d { display: none; } }
+/* narrow phones: all four links stay; tighter padding, tap height kept at 44px. Adapters, Results, PyPI live in the footer. */
+@media (max-width: 419px) { .top .word { white-space: nowrap; } .top nav { gap: 0; margin-right: -6px; } .top nav a { padding: 0 6px; font-size: 0.875rem; } .top nav a::after { left: 6px; right: 6px; } }
 
 /* ---------- /results/: gate verdicts (draft, 0.3) ---------- */
 .res-ph { margin: 0 0 20px; color: var(--dim); }
