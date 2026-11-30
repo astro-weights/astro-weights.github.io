@@ -57,6 +57,7 @@ rm -rf "$GD/overrides"
 cp -R "$LIB/overrides" "$GD/overrides"
 # gravity card, not the library one, in link previews (/gravity/social-preview.png)
 sed -i.bak 's#astro-weights.dev/social-preview.png#astro-weights.dev/gravity/social-preview.png#' "$GD/overrides/main.html" && rm "$GD/overrides/main.html.bak"
+cp -R "$GD/theme/." "$GD/overrides/"  # gravity header/footer partials (main-site nav) on top of library chrome
 cp "$LIB/docs/assets/brand.css" "$LIB/docs/assets/logo.svg" "$GD/pages/assets/"
 (cd "$LIB" && uv run --only-group docs zensical build -f "$GD/zensical.toml" --strict --clean)
 

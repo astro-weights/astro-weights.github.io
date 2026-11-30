@@ -24,3 +24,20 @@
 [data-md-color-scheme="slate"] .md-typeset details { background-color: #151B24; border: 1px solid var(--aw-line); border-radius: 4px; box-shadow: none; }
 [data-md-color-scheme="slate"] .md-typeset .admonition-title,
 [data-md-color-scheme="slate"] .md-typeset summary { background-color: transparent; font-family: var(--md-code-font-family, monospace); font-size: .75rem; text-transform: lowercase; }
+/* main-site wordmark, nav and footer (theme/partials header.html + footer.html); rules from src/styles.css .word, .top nav, .foot */
+.aw-word { font: 600 1.25rem/1 "Rubik", system-ui, sans-serif; letter-spacing: -.01em; color: #F2F4F8; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.md-header__inner > .aw-word { margin: 0 .4rem; }
+.md-header__title { flex-grow: 0; } .md-header__topic:first-child { display: none; }
+.aw-nav { display: flex; margin-left: auto; }
+.aw-nav a, .aw-foot nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #A4ADBA; text-decoration: none; font-size: .8rem; transition: color .15s; }
+.aw-nav a::after, .aw-foot nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .15s cubic-bezier(.2,.8,.2,1); }
+.aw-nav a:hover, .aw-foot nav a:hover, .aw-nav a[aria-current] { color: #F2F4F8; }
+.aw-nav a:hover::after, .aw-foot nav a:hover::after, .aw-nav a[aria-current]::after { transform: scaleX(1); }
+@media (max-width: 859px) { .aw-nav .aw-x { display: none; } .md-header__title { display: none; } }
+@media (max-width: 419px) { .aw-nav .aw-d, .aw-nav .aw-a { display: none; } .md-header__inner > .aw-word { font-size: 1.1rem; } } /* 390: menu, wordmark, gravity, palette, search */
+.md-header__source { display: none; }
+.aw-foot { display: grid; gap: 4px 24px; align-items: center; padding: 20px .8rem 28px; border-top: 1px solid rgb(242 244 248 / .16); color: #F2F4F8; font-size: .8rem; }
+.aw-foot p { margin: 0; } .aw-foot__legal { color: #A4ADBA; } .aw-foot__legal a { color: inherit; }
+.aw-foot__id { display: flex; align-items: center; gap: 12px; } .aw-foot nav { display: flex; flex-wrap: wrap; margin: 0 -12px; }
+@media (min-width: 860px) { .aw-foot { grid-template-columns: auto 1fr; } .aw-foot nav { justify-self: end; } .aw-foot__legal { text-align: right; } }
+.md-footer { background: var(--md-default-bg-color, #0D1117); }
