@@ -29,7 +29,7 @@
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body style="--w:.75">
-<header class="wrap nav"><a class="brand" href="/gravity/">gravity</a><a href="#bench">Benchmark</a><a href="#models">Adapters</a></header><main>  <section class="hero" aria-labelledby="h1">
+<header class="wrap nav"><a class="brand" href="/gravity/">gravity</a><a href="#bench">Benchmark</a><a href="#models">Adapters</a><a href="/gravity/docs/">Docs</a></header><main>  <section class="hero" aria-labelledby="h1">
     <div class="scene" id="scene" aria-hidden="true">
       <!-- no-JS / no-WebGL picture. Hidden once the canvas draws. -->
       <svg class="fb" viewBox="-600 -350 1200 700" focusable="false">
@@ -62,7 +62,7 @@
 <p class="fitl"><span><b>17.7 GB</b> model file</span><span>memory <b>18 GB</b></span></p></div>
 <div class="bars" style="--max:12.51"><h3>Generation, tokens per second</h3><div class="bar" style="--v:8.15"><span>stock</span><i></i><b>8.15</b></div><div class="bar" style="--v:3.88"><span>cache</span><i></i><b>3.88</b></div><div class="bar best" style="--v:12.51"><span>stream</span><i></i><b>12.51</b></div></div>
 <div class="bars" style="--max:5.6"><h3>Prompt processing, tokens per second</h3><div class="bar rg" style="--v:2.17;--lo:1.81"><span>stock</span><i></i><b>1.81 to 2.17</b></div><div class="bar rg" style="--v:0.96;--lo:0.90"><span>cache</span><i></i><b>0.90 to 0.96</b></div><div class="bar rg best" style="--v:5.60;--lo:5.34"><span>stream</span><i></i><b>5.34 to 5.60</b></div></div>
-</div><p class="cap">3 warm runs, one prompt. Not a speed claim. <a href="https://github.com/astro-weights/gravity#measured">Method</a></p></div>
+</div><p class="cap">3 warm runs, one prompt. Not a speed claim. <a href="/gravity/docs/explanation/measured/">Method</a></p></div>
 <div><div class="card moe"><div class="u" role="img" aria-label="30 blocks, one per billion parameters; 3 are lit"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p>30B parameters. About 3B used per token.</p></div>
 <figure class="card code"><figcaption><a href="https://github.com/astro-weights/gravity/blob/main/scripts/gravity-bench.py">gravity-bench.py</a></figcaption>
@@ -83,7 +83,7 @@
 </dl></div>
 <div><h2 id="det">Same answer, every run</h2>
 <div class="card"><div class="bars" style="--max:20"><h3>Answers identical on rerun</h3><div class="bar best" style="--v:20"><span>gravity</span><i></i><b>20 of 20</b></div><div class="bar" style="--v:20"><span>stock, 1 slot</span><i></i><b>20 of 20</b></div><div class="bar" style="--v:3"><span>stock, 4 slots</span><i></i><b>3 of 20</b></div></div></div>
-<p class="cap">Qwen3.5-9B · 20 prompts · Mac M3 Pro. <a href="https://github.com/astro-weights/gravity#measured">Method</a></p></div>
+<p class="cap">Qwen3.5-9B · 20 prompts · Mac M3 Pro. <a href="/gravity/docs/explanation/measured/">Method</a></p></div>
 </div></section>
 
 <section class="wrap sec" aria-labelledby="models"><h2 id="models">Adapters</h2>

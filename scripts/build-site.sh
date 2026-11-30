@@ -50,6 +50,14 @@ if [ -f "$LIB/zensical.blog.toml" ]; then
   BLOG=1
 fi
 
+# 1c. gravity docs -> gravity/docs/site/. Pages and gravity.css live in this repo; chrome
+#     (theme overrides, palette, logo) comes from the library, like the stable docs above.
+GD=$PWD/gravity/docs
+rm -rf "$GD/overrides"
+cp -R "$LIB/overrides" "$GD/overrides"
+cp "$LIB/docs/assets/brand.css" "$LIB/docs/assets/logo.svg" "$GD/pages/assets/"
+(cd "$LIB" && uv run --only-group docs zensical build -f "$GD/zensical.toml" --strict --clean)
+
 # 2. landing -> dist/
 npm ci && npx vite build
 
@@ -60,6 +68,8 @@ mkdir _site/docs
 cp -R "$STABLE/site/." _site/docs/
 mkdir _site/docs/dev
 cp -R "$LIB/site/." _site/docs/dev/
+mkdir _site/gravity/docs
+cp -R "$GD/site/." _site/gravity/docs/
 if [ -n "$BLOG" ]; then
   mkdir _site/blog
   cp -R "$LIB/site-blog/." _site/blog/
@@ -118,7 +128,7 @@ NOTFOUND
   echo "<url><loc>$DOMAIN/</loc></url>"
   echo "<url><loc>$DOMAIN/gravity/</loc></url>"
   (cd dist && find adapters results -name index.html | sort) | sed "s|index\.html$||; s|.*|<url><loc>$DOMAIN/&</loc></url>|"
-  for map in _site/docs/sitemap.xml _site/blog/sitemap.xml; do
+  for map in _site/docs/sitemap.xml _site/gravity/docs/sitemap.xml _site/blog/sitemap.xml; do
     [ -f "$map" ] && grep -o '<loc>[^<]*</loc>' "$map" | sed 's|.*|<url>&</url>|'
   done
   echo '</urlset>'
@@ -137,6 +147,7 @@ for f in sitemap.xml robots.txt llms.txt; do
   [ -s "_site/$f" ] || { echo "missing _site/$f" >&2; exit 1; }
 done
 grep -q "<loc>$DOMAIN/adapters/</loc>" _site/sitemap.xml || { echo "sitemap.xml lacks adapter URLs" >&2; exit 1; }
+grep -q "<loc>$DOMAIN/gravity/docs/</loc>" _site/sitemap.xml || { echo "sitemap.xml lacks gravity docs URLs" >&2; exit 1; }
 grep -q "<loc>$DOMAIN/docs/</loc>" _site/sitemap.xml || { echo "sitemap.xml lacks docs URLs" >&2; exit 1; }
 if [ -n "$BLOG" ]; then
   grep -q "<loc>$DOMAIN/blog/" _site/sitemap.xml || { echo "sitemap.xml lacks blog URLs" >&2; exit 1; }

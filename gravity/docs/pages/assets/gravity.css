@@ -1,0 +1,19 @@
+/* Loaded after the library brand.css: swaps its star field for a ring system. */
+[data-md-color-scheme="slate"]::before { background: none; }
+/* gravity: one fixed layer behind the page, dark scheme only. A lensed ring system sits low in the right corner:
+   dark hole, one gold photon ring, flat violet disk bands. Static CSS, no images or JS; text keeps #0D1117 behind it. */
+/* Only where the right gutter is free of body text. */
+@media (min-width: 76.25em) {
+[data-md-color-scheme="slate"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse min(23vw, 46vmin) 30vmin at 100% 100%,
+      #0D1117 0 44%, #FFA70B 44% 46.5%, #0D1117 46.5% 52%,
+      rgb(138 92 245 / .55) 52% 62%, #0D1117 62% 64%,
+      rgb(168 130 255 / .38) 64% 76%, #0D1117 76% 78%,
+      rgb(120 82 238 / .26) 78% 90%, #0D1117 90% 92%,
+      rgb(138 92 245 / .14) 92% 100%, transparent 100%),
+    radial-gradient(ellipse 30vmin 9vmin at 0% 0%, rgb(138 92 245 / .16) 0 60%, transparent 60%);
+}
+}
+[data-md-color-scheme="slate"] .md-header { background-color: rgb(13 17 23 / 0.85); backdrop-filter: saturate(140%) blur(8px); }
+.md-header__title { text-transform: lowercase; }
