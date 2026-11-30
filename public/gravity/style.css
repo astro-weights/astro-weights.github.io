@@ -116,3 +116,4 @@ h2 { margin: 0 0 20px; font: 600 24px/1.2 var(--head); }
 .soon { list-style: none; margin: 0 0 20px; padding: 0; color: var(--dim); font-size: 14px; }
 .soon li { margin: 6px 0; } .soon code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .soon small { margin-left: 8px; padding: 2px 6px; border-radius: 6px; background: #1A2030; color: var(--gold); font: 500 12px var(--head); }
+.soon .live > code { color: var(--text); font-size: 15px; } .soon .live span { font-size: 13px; }
