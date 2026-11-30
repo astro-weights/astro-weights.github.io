@@ -26,7 +26,7 @@
 [data-md-color-scheme="slate"] .md-typeset .admonition-title,
 [data-md-color-scheme="slate"] .md-typeset summary { background-color: transparent; font-family: var(--md-code-font-family, monospace); font-size: .75rem; text-transform: lowercase; }
 /* main-site wordmark, nav and footer (theme/partials header.html + footer.html); rules from src/styles.css .word, .top nav, .foot */
-.aw-word { font: 600 1.25rem/1 "Rubik", system-ui, sans-serif; letter-spacing: -.01em; color: #F2F4F8; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.aw-word { font: 600 20px/1 "Rubik", system-ui, sans-serif; letter-spacing: -0.2px; color: #F2F4F8; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .md-header__inner > .aw-word { margin: 0 .4rem; }
 .md-header__title { flex-grow: 0; } .md-header__topic:first-child { display: none; }
 .aw-nav { display: flex; margin-left: auto; }
@@ -35,7 +35,7 @@
 .aw-nav a:hover, .aw-foot nav a:hover, .aw-nav a[aria-current] { color: #F2F4F8; }
 .aw-nav a:hover::after, .aw-foot nav a:hover::after, .aw-nav a[aria-current]::after { transform: scaleX(1); }
 @media (max-width: 859px) { .aw-nav .aw-x { display: none; } .md-header__title { display: none; } }
-@media (max-width: 419px) { .aw-nav .aw-d, .aw-nav .aw-a { display: none; } .md-header__inner > .aw-word { font-size: 1.1rem; } } /* 390: menu, wordmark, gravity, palette, search */
+@media (max-width: 419px) { .aw-nav .aw-d, .aw-nav .aw-a { display: none; } .md-header__inner > .aw-word { font-size: 18px; } } /* 390: menu, wordmark, gravity, palette, search */
 .md-header__source { display: none; } @media (min-width: 100em) { .md-header__source { display: block; } } /* gravity repo link where it fits; drawer carries it below */
 .aw-foot { display: grid; gap: 4px 24px; align-items: center; padding: 20px .8rem 28px; border-top: 1px solid rgb(242 244 248 / .16); color: #F2F4F8; font-size: .8rem; }
 .aw-foot p { margin: 0; } .aw-foot__legal { color: #A4ADBA; } .aw-foot__legal a { color: inherit; text-decoration: underline; }
