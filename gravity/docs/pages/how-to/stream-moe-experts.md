@@ -1,6 +1,6 @@
 # Stream MoE experts (experimental)
 
-Off unless you set the flags. Built and tested for identical output, not measured for speed or memory.
+Off unless you set the flags. Built and tested for identical output. Speed and memory are measured on one machine, one model and one prompt (see [Measured](../explanation/measured.md)): no claim beyond that.
 
 - `--gravity-stream` needs `--moe-cache-mib N`, upstream's GPU cache for MoE experts kept on the CPU. On a cache miss, the expert bytes are read from the model file through a pool of read threads (`--gravity-stream-threads`) instead of copied from host memory. The bytes are the same, so output is bit-identical to the cache without streaming. The file must be the one that was loaded (device, inode, size, mtime). If it changed or a read fails, those experts come from host memory and the log says how many. Tested on Metal; the cache it builds on is upstream's, which also runs on CUDA. Known gap: warmup and prompt processing still read experts through the mmap.
 - LoRA on cached or streamed experts. Expert LoRA tensors are copied to the cache device once, not every token. That copy is not counted in `--moe-cache-mib`, and an INFO line at load prints its size. Server test: answers with an adapter on are bit-identical with `--gravity-stream` on and off.

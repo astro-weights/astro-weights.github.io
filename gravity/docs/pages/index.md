@@ -18,7 +18,7 @@ Two things we hit on stock llama.cpp (build b12359, Qwen3.5-9B Q4_K_M, Apple M3 
 
 ## Experimental, off by default
 
-- MoE expert streaming (`--gravity-stream`, with upstream's `--moe-cache-mib`). Expert weights missing from the GPU cache are read from the model file instead of host memory. Output is bit-identical with the flag on or off. No speed or memory numbers yet, so no claim. See [Stream MoE experts](how-to/stream-moe-experts.md).
+- MoE expert streaming (`--gravity-stream`, with upstream's `--moe-cache-mib`). Expert weights missing from the GPU cache are read from the model file instead of host memory. Output is bit-identical with the flag on or off. Measured on one Mac, one model and one prompt so far (see [Measured](explanation/measured.md)); no wider speed or memory claim. See [Stream MoE experts](how-to/stream-moe-experts.md).
 
 ## Not built yet
 
@@ -26,4 +26,4 @@ These are on the roadmap, not in the code:
 
 - Running models larger than memory with bounded RAM. Expert streaming reads from the file, but warmup and prompt processing still read experts through the mmap, so the page cache still fills.
 - Windows builds.
-- A public page of measurements.
+- Measurements on more machines and models.
