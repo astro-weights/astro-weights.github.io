@@ -1,19 +1,45 @@
-/* Loaded after the library brand.css: swaps its star field for a ring system. */
-[data-md-color-scheme="slate"]::before { background: none; }
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@500;600&display=swap"); /* same font link as main: wordmark */
+/* Loaded after the library brand.css: keeps its star field (::before) and adds the ring system on top (::after). */
 /* gravity: one fixed layer behind the page, dark scheme only. A lensed ring system sits low in the right corner:
    dark hole, one gold photon ring, flat violet disk bands. Static CSS, no images or JS; text keeps #0D1117 behind it. */
 /* Only where the right gutter is free of body text. */
 @media (min-width: 76.25em) {
-[data-md-color-scheme="slate"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+[data-md-color-scheme="slate"]::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(ellipse min(23vw, 46vmin) 30vmin at 100% 100%,
       #0D1117 0 44%, #FFA70B 44% 46.5%, #0D1117 46.5% 52%,
       rgb(138 92 245 / .55) 52% 62%, #0D1117 62% 64%,
       rgb(168 130 255 / .38) 64% 76%, #0D1117 76% 78%,
       rgb(120 82 238 / .26) 78% 90%, #0D1117 90% 92%,
-      rgb(138 92 245 / .14) 92% 100%, transparent 100%),
-    radial-gradient(ellipse 30vmin 9vmin at 0% 0%, rgb(138 92 245 / .16) 0 60%, transparent 60%);
+      rgb(138 92 245 / .14) 92% 100%, transparent 100%);
 }
 }
-[data-md-color-scheme="slate"] .md-header { background-color: rgb(13 17 23 / 0.85); backdrop-filter: saturate(140%) blur(8px); }
-.md-header__title { text-transform: lowercase; }
+/* Tokens as on astro-weights.dev: flat header with a 1px line, no blur; #A882FF links; #151B24 panels; dim #A4ADBA. */
+[data-md-color-scheme="slate"] { --aw-line: rgb(242 244 248 / .16); --md-default-fg-color--light: #A4ADBA; scrollbar-width: thin; scrollbar-color: var(--aw-line) transparent; }
+[data-md-color-scheme="slate"] .md-header { background-color: #0D1117; box-shadow: none; border-bottom: 1px solid var(--aw-line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-md-color-scheme="slate"] .md-header[data-md-state="shadow"] { box-shadow: none; }
+.md-header__title { font-family: var(--aw-display); font-weight: 600; font-size: 1.25rem; letter-spacing: -.01em; text-transform: lowercase; }
+[data-md-color-scheme="slate"] .md-typeset a { color: #A882FF; }
+[data-md-color-scheme="slate"] .md-typeset pre > code,
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details { background-color: #151B24; border: 1px solid var(--aw-line); border-radius: 4px; box-shadow: none; }
+[data-md-color-scheme="slate"] .md-typeset .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset summary { background-color: transparent; font-family: var(--md-code-font-family, monospace); font-size: .75rem; text-transform: lowercase; }
+/* main-site wordmark, nav and footer (theme/partials header.html + footer.html); rules from src/styles.css .word, .top nav, .foot */
+.aw-word { font: 600 20px/1 "Rubik", system-ui, sans-serif; letter-spacing: -0.2px; color: #F2F4F8; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.md-header__inner > .aw-word { margin: 0 .4rem; }
+.md-header__title { flex-grow: 0; } .md-header__topic:first-child { display: none; }
+.aw-nav { display: flex; margin-left: auto; }
+.aw-nav a, .aw-foot nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #A4ADBA; text-decoration: none; font-size: .8rem; transition: color .15s; }
+.aw-nav a::after, .aw-foot nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .15s cubic-bezier(.2,.8,.2,1); }
+.aw-nav a:hover, .aw-foot nav a:hover, .aw-nav a[aria-current] { color: #F2F4F8; }
+.aw-nav a:hover::after, .aw-foot nav a:hover::after, .aw-nav a[aria-current]::after { transform: scaleX(1); }
+@media (max-width: 859px) { .aw-nav .aw-x { display: none; } .md-header__title { display: none; } }
+@media (max-width: 419px) { .aw-nav .aw-d, .aw-nav .aw-a { display: none; } } /* 390: menu, wordmark, gravity, palette, search */
+.md-header__source { display: none; } @media (min-width: 100em) { .md-header__source { display: block; } } /* gravity repo link where it fits; drawer carries it below */
+.aw-foot { display: grid; gap: 4px 24px; align-items: center; padding: 20px .8rem 28px; border-top: 1px solid rgb(242 244 248 / .16); color: #F2F4F8; font-size: .8rem; }
+.aw-foot p { margin: 0; } .aw-foot__legal { color: #A4ADBA; } .aw-foot__legal a { color: inherit; text-decoration: underline; }
+.aw-foot__id { display: flex; align-items: center; gap: 12px; } .aw-foot nav { display: flex; flex-wrap: wrap; margin: 0 -12px; }
+@media (min-width: 860px) { .aw-foot { grid-template-columns: auto 1fr; } .aw-foot nav { justify-self: end; } .aw-foot__legal { text-align: right; } }
+.md-footer { background: var(--md-default-bg-color, #0D1117); }
+.aw-foot__made { color: #A4ADBA; font-size: .7rem; } .aw-foot__made a { color: inherit; text-decoration: underline; }

@@ -51,7 +51,8 @@ void main(){
     col=b<.5?VIO:(b<1.5?DEEP:LIGHT);
     if(fract(k*4.)<.06&&k>.2) col=SPACE;
   } else if(res==0 && minr<2.0) col=GOLD;
-  o=vec4(col,1.);
+  float a=(res==0&&minr>=2.0)?0.:1.; // empty sky see-through: page stars show, hole and rings stay opaque
+  o=vec4(col*a,a);
 }`
 
 let gl, prog, loc, ready = false, raf = 0
@@ -65,7 +66,7 @@ function compile(type, src) {
   const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s
 }
 function setup() {
-  gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' })
+  gl = cv.getContext('webgl2', { antialias: false, alpha: true, powerPreference: 'low-power' })
   if (!gl) return false
   prog = gl.createProgram()
   gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS))
