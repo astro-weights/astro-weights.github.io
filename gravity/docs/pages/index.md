@@ -1,8 +1,8 @@
 # gravity
 
-**Run an open model with an adapter, and know which adapter, at what strength, on every answer.**
+**Run large models on consumer hardware.**
 
-gravity is our fork of [llama.cpp](https://github.com/ggml-org/llama.cpp) for running the LoRA adapters that [astro-weights](https://github.com/astro-weights/astro-weights) makes. An adapter is a small course correction to a model, and when you measure one you need to know it was actually on, or actually off, for every request. Stock llama.cpp makes that easy to get wrong.
+gravity is our fork of [llama.cpp](https://github.com/ggml-org/llama.cpp) for running open models on consumer hardware, with the LoRA adapters that [astro-weights](https://github.com/astro-weights/astro-weights) makes. An adapter is a small course correction to a model, and when you measure one you need to know it was actually on, or actually off, for every request. Stock llama.cpp makes that easy to get wrong, so gravity adds sha256 file checks and, in eval mode, a receipt on every answer.
 
 Two things we hit on stock llama.cpp (build b12359, Qwen3.5-9B Q4_K_M, Apple M3 Pro):
 
