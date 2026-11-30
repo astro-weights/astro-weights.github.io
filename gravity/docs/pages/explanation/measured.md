@@ -1,6 +1,6 @@
 # Measured
 
-From GR1, our noise-floor test, which checks whether the same server gives the same answers twice. Model: Qwen3.5-9B Q4_K_M. Machine: Apple M3 Pro (Metal). Base arm only, 20 MATH-500 problems (the first 20 of the "confirm" split, the half we hold aside to confirm results), sampled with the settings from our model card (temperature 1.0, top_p 0.95, top_k 20, presence penalty 1.5), seed 0, token cap 1024. This tests determinism, not accuracy. The base arm hit the 1024-token cap on 11 of 20 items. The cap is low on purpose, and the 10 of 20 correct answers are not a result.
+From GR1, our noise-floor test, which checks whether the same server gives the same answers twice. Model: Qwen3.5-9B Q4_K_M. Machine: Apple M3 Pro (Metal). Base arm only, 20 MATH-500 problems (the first 20 of the "confirm" split, the half we hold aside to confirm results), sampled with the settings from our model card (temperature 1.0, top_p 0.95, top_k 20, min_p 0, presence penalty 1.5, thinking off), seed 0, token cap 1024. This tests determinism, not accuracy. The base arm hit the 1024-token cap on 11 of 20 items. The cap is low on purpose, and the 10 of 20 correct answers are not a result.
 
 | Server | Comparison | Byte-identical answers |
 |---|---|---|
