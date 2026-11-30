@@ -11,6 +11,7 @@ const GITHUB = 'https://github.com/astro-weights/astro-weights'
 const PYPI = 'https://pypi.org/project/astro-weights/'
 const CHANGELOG = 'https://github.com/astro-weights/astro-weights/blob/main/CHANGELOG.md'
 const BLOG = 'https://astro-weights.dev/blog/'
+const GRAVITY = '/gravity/'
 
 // Results: carousel of two slides (27B, 9B), each headline + streaming demo. Pair = MATH-500 item math500-289 from the 27B run in the headline (full 500, greedy,
 // cap 4096, commit e4bca76), picked by Research's fixed rule (both correct, short problem, cut nearest median of all 500;
@@ -239,18 +240,18 @@ function Code() {
   })
 }
 
-function CopyInstall() {
+function CopyInstall({ cmd = 'pip install astro-weights', label = 'Install command' }) {
   const [done, setDone] = useState(false)
   const copy = async () => {
-    try { await navigator.clipboard.writeText('pip install astro-weights') } catch { /* clipboard unavailable: the text stays selectable */ }
+    try { await navigator.clipboard.writeText(cmd) } catch { /* clipboard unavailable: the text stays selectable */ }
     setDone(true)
     setTimeout(() => setDone(false), 1800)
   }
   return (
     <div className="install">
-      <code>pip install astro-weights</code>
-      <button type="button" className="copy" onClick={copy} aria-label="Copy install command">{done ? 'Copied' : 'Copy'}</button>
-      <span className="sr" role="status">{done ? 'Install command copied' : ''}</span>
+      <code>{cmd}</code>
+      <button type="button" className="copy" onClick={copy} aria-label={'Copy ' + label.toLowerCase()}>{done ? 'Copied' : 'Copy'}</button>
+      <span className="sr" role="status">{done ? label + ' copied' : ''}</span>
     </div>
   )
 }
@@ -312,6 +313,7 @@ function Story() {
                 <a className="btn btn--primary" href={DOCS + 'tutorials/first-edit/'}>Read the docs</a>
               </div>
               <div className="enter" style={{ '--d': '320ms' }}><CopyInstall /></div>
+              <p className="gv-line enter" style={{ '--d': '380ms' }}>Run it in <a href={GRAVITY}>gravity</a>, our llama.cpp fork that checks the adapter's sha256 before it loads.</p>
               <div className="hero-band" aria-hidden="true" />
               {/* Readout: one hard fact on the first screen; wording from the approved 27B Results headline (DRAFT labels, Marketing) */}
 <div className="readout enter" style={{ '--d': '420ms' }}>
@@ -363,6 +365,20 @@ modules: 1
 module                        out x in        |B|_F     |A|_F    |BA|_F
 model.layers.1.mlp.down_proj  16x48               1      3.02      3.02
 manifest: ok`
+
+function GravityBand() {
+  return (
+    <section className="sec gv" id="gravity" aria-labelledby="h-gv">
+      <div className="wrap gv__in">
+        <h2 id="h-gv">Run it with gravity</h2>
+        <p className="gv__lead">gravity checks the base model and each adapter by sha256 before loading. In eval mode, every answer reports which adapter ran, at what strength.</p>
+        <CopyInstall cmd="brew install astro-weights/tap/gravity" label="gravity install command" />
+        <p className="gv__note">macOS on Apple silicon. Other platforms: build from source.</p>
+        <div className="actions"><a className="btn btn--primary" href="https://astro-weights.dev/gravity/docs/how-to/install/">Install guide</a></div>
+      </div>
+    </section>
+  )
+}
 
 function More() {
   return (
@@ -422,6 +438,7 @@ function Footer() {
           <a href="/adapters/">Adapters</a>
           <a href="/results/">Results</a>
           <a href={BLOG}>Blog</a>
+          <a href={GRAVITY}>gravity</a>
           <a href={GITHUB}>GitHub</a>
           <a href={PYPI}>PyPI</a>
           <a href={CHANGELOG}>Changelog</a>
@@ -444,6 +461,7 @@ export default function App() {
           <a href="/adapters/" aria-current={hub ? (location.pathname === '/adapters/' ? 'page' : 'true') : undefined}>Adapters</a>
           <a className="nav-x" href="/results/" aria-current={res ? 'page' : undefined}>Results</a>
           <a className="nav-x" href={BLOG}>Blog</a>
+          <a className="nav-x" href={GRAVITY}>gravity</a>
           <a href={GITHUB}>GitHub</a>
           <a className="nav-x" href={PYPI}>PyPI</a>
         </nav>
@@ -453,6 +471,7 @@ export default function App() {
           <Story />
           <Results />
           <AdaptersBlock />
+          <GravityBand />
           <More />
           <End />
         </main>
