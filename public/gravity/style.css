@@ -86,8 +86,6 @@ h2 { margin: 0 0 20px; font: 600 24px/1.2 var(--head); }
 .nav a { color: var(--dim); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .nav a:hover { color: var(--text); }
 .nav .brand { color: var(--text); font: 600 18px var(--head); margin-right: auto; }
-.btn--off { border: 1px dashed var(--line); color: var(--dim); cursor: not-allowed; gap: 8px; }
-.btn--off small { padding: 2px 6px; border-radius: 6px; background: #1A2030; font: 500 12px var(--head); color: var(--gold); }
 .meta { margin: 12px 0 0; color: var(--dim); font-size: 14px; }
 .lede { margin: 0 0 20px; color: var(--dim); max-width: 34em; }
 .grid2 { display: grid; gap: 16px; } .grid3 { display: grid; gap: 16px; }
@@ -113,3 +111,4 @@ h2 { margin: 0 0 20px; font: 600 24px/1.2 var(--head); }
 .end { text-align: center; padding-top: 72px; } .end .actions { margin: 20px 0; } .end .code { text-align: left; max-width: 720px; margin: 0 auto; }
 @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: repeat(3, 1fr); } }
 .cap + .weak { margin-top: 16px; }
+.sha { overflow-wrap: anywhere; } .code pre .d { color: var(--dim); }

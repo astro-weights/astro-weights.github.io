@@ -50,7 +50,7 @@
     <a class="badge" href="/"><img src="/docs/assets/logo.svg" alt="" width="24" height="24">by astro-weights</a>
     <div class="hero__foot wrap">
       <h1 id="h1"><span class="vh">gravity: </span>run <span class="lg">large</span> models on consumer hardware.</h1>
-      <div class="actions"><span class="btn btn--off" role="link" aria-disabled="true">Download for Mac <small>planned</small></span><a class="btn btn--primary" href="#build">Build from source</a><a class="btn btn--ghost" href="https://github.com/astro-weights/gravity">GitHub</a></div><p class="meta">MIT · No telemetry · Follows upstream llama.cpp</p>
+      <div class="actions"><a class="btn btn--primary" href="https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.0/gravity-0.1.0-macos-arm64.tar.gz">Download for Mac</a><a class="btn btn--ghost" href="#build">Build from source</a><a class="btn btn--ghost" href="https://github.com/astro-weights/gravity">GitHub</a></div><p class="meta">macOS arm64 first · 15.4 MB · MIT · No telemetry</p>
     </div>
   </section>
 
@@ -64,11 +64,17 @@
 <li><b>Prompt processing is slow.</b> <span class="dim">5.34 to 5.60 tokens per second with stream, 1.81 to 2.17 stock, 0.90 to 0.96 cache.</span></li>
 <li><b>Cache is slower than stock here.</b> <span class="dim">3.88 against 8.15 tokens per second.</span></li>
 <li><b>Not run yet.</b> <span class="dim">Cold start. A model larger than memory. Other machines.</span></li>
-</ul></div></section><section class="wrap sec end" id="build" aria-labelledby="bd"><h2 id="bd">Build it today</h2><div class="actions"><span class="btn btn--off" role="link" aria-disabled="true">Download for Mac <small>planned</small></span><a class="btn btn--primary" href="https://github.com/astro-weights/gravity">GitHub</a></div><figure class="card code"><figcaption>macOS, Apple silicon</figcaption>
+</ul></div></section><section class="wrap sec end" id="get" aria-labelledby="bd"><h2 id="bd">Run it on your Mac</h2><div class="actions"><a class="btn btn--primary" href="https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.0/gravity-0.1.0-macos-arm64.tar.gz">Download for Mac</a><a class="btn btn--primary" href="https://github.com/astro-weights/gravity">GitHub</a></div><figure class="card code"><figcaption>gravity 0.1.0 · Apple silicon · unsigned</figcaption>
+<pre><code>tar xzf gravity-0.1.0-macos-arm64.tar.gz
+<span class="d"># downloaded with a browser? clear the quarantine flag first</span>
+xattr -dr com.apple.quarantine gravity-0.1.0-macos-arm64
+gravity-0.1.0-macos-arm64/bin/llama-server -m model.gguf</code></pre></figure>
+<p class="cap sha">sha256 <span class="mono">24d22ad81e161612631c05725c1a6e288010bbefbe5a09e8560376c75f635a76</span><br>macOS arm64 first. No Windows or Linux download yet.</p>
+<figure class="card code" id="build" style="margin-top:32px"><figcaption>Or build from source · macOS, Apple silicon</figcaption>
 <pre><code>git clone https://github.com/astro-weights/gravity
 cd gravity
 cmake -B build -DGGML_NATIVE=OFF -DGGML_METAL=ON -DLLAMA_USE_PREBUILT_UI=OFF
-cmake --build build --config Release -j "$(sysctl -n hw.ncpu)"</code></pre></figure><p class="cap">No Mac download exists yet. Two commands build it from source.</p></section><section class="wrap sec" aria-labelledby="todo"><h2 id="todo">Not built yet</h2><ul class="todo"><li>Running models larger than memory, streamed from disk.</li><li>One-command install and a Mac download.</li></ul></section></main>
+cmake --build build --config Release -j "$(sysctl -n hw.ncpu)"</code></pre></figure></section><section class="wrap sec" aria-labelledby="todo"><h2 id="todo">Not built yet</h2><ul class="todo"><li>Running models larger than memory, streamed from disk.</li><li>One-command install.</li></ul></section></main>
 <footer class="foot"><div class="wrap">
   <p class="foot__lead">Not a speed race. No telemetry.</p>
   <p>MIT licence. Follows upstream llama.cpp. <a href="/">astro-weights</a> · <a href="/privacy/">Privacy</a></p>
