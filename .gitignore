@@ -3,3 +3,7 @@ dist/
 _site/
 lib/
 lib-stable/
+gravity/docs/site/
+gravity/docs/overrides/
+gravity/docs/pages/assets/brand.css
+gravity/docs/pages/assets/logo.svg
