@@ -247,7 +247,7 @@ h1 { font: 600 clamp(2.35rem, .9rem + 4.4vw, 5.2rem)/1.02 var(--display); letter
 h1 .lg { text-transform: uppercase; color: var(--gold); }
 .lede { margin-top: 20px; max-width: 34em; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem); line-height: 1.45; }
 .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid rgb(242 244 248 / 0.5); border-radius: 4px; color: var(--text); background: rgb(13 17 23 / 0.6); font: 600 1rem/1 var(--display); text-decoration: none; transition: transform 0.15s var(--ease), background-color 0.15s, border-color 0.15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid rgb(242 244 248 / 0.5); border-radius: 4px; color: var(--text); background: rgb(13 17 23 / 0.6); font: 600 1rem/1 var(--display); text-decoration: none; white-space: nowrap; transition: transform 0.15s var(--ease), background-color 0.15s, border-color 0.15s; }
 .btn--primary { background: var(--violet-deep); border-color: var(--violet-deep); color: #fff; }
 .btn:active { transform: translateY(1px) scale(0.985); }
 @media (hover: hover) and (pointer: fine) {
