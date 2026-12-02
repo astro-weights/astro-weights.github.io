@@ -465,14 +465,11 @@ h1 { font: 600 clamp(2.35rem, 0.9rem + 4.4vw, 5.2rem) / 1.02 var(--display); let
 .steps li { padding: 14px 0 18px; border-top: 1px solid var(--line); }
 .steps__n { display: block; font: 500 0.78rem/1 var(--mono); letter-spacing: 0.1em; color: var(--violet-light); }
 .steps h3 { margin-top: 10px; font: 500 1.2rem/1.2 var(--display); }
-.steps p { margin-top: 6px; color: var(--dim); }
 .more .quick { margin-top: 40px; }
 .quick__pair { display: grid; gap: 16px; }
 .quick__pair .code { margin: 0; }
 .code--out { padding-top: 14px; padding-bottom: 14px; color: var(--dim); }
 .code--out .ln--cmd { color: var(--text); }
-.whyline { margin-top: 20px; max-width: 52rem; color: var(--dim); }
-.whyline b { color: var(--text); font-weight: 600; font-family: var(--display); }
 @media (max-width: 639px) { .more .code { font-size: 0.78rem; padding: 16px; } .more .ln--hl { margin: 0 -16px; padding: 0 16px; } }
 
 .note h2 { font-size: 1.25rem; }
@@ -625,7 +622,6 @@ h1 { font: 600 clamp(2.35rem, 0.9rem + 4.4vw, 5.2rem) / 1.02 var(--display); let
 .gv-line { margin-top: 14px; max-width: 34em; font-size: 0.9rem; line-height: 1.5; color: var(--dim); }
 .gv-line a, .gv__in a:not(.btn) { color: var(--link); }
 .gv h2 { font: 600 clamp(1.9rem, 1.2rem + 2vw, 2.6rem) / 1.05 var(--display); letter-spacing: -0.02em; }
-.gv__lead { margin-top: 16px; max-width: 40em; font-size: 1.125rem; line-height: 1.5; }
 .gv__note { margin-top: 12px; color: var(--dim); font-size: 0.875rem; }
 .gv .actions { margin-top: 24px; }
 .gv .install { max-width: 100%; }

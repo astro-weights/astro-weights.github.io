@@ -53,7 +53,6 @@
     <a class="badge" href="/"><img src="/shared/logo.svg" alt="" width="24" height="24">by astro-weights</a>
     <div class="hero__foot wrap">
       <h1 id="h1"><span class="vh">gravity: </span>run <span class="lg">large</span> models on consumer hardware.</h1>
-      <p class="lede">gravity is our llama.cpp fork for astro-weights adapters. It checks the model and adapter by sha256 before loading, and in eval mode every answer reports which adapter ran, at what strength.</p>
       <div class="actions"><a class="btn btn--primary" href="https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.4/gravity-0.1.4-macos-arm64.tar.gz"><svg class="os" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a><a class="btn" href="/gravity/docs/how-to/quickstart/">Quickstart</a><a class="btn" href="/gravity/docs/">Docs</a><a class="btn" href="https://github.com/astro-weights/gravity">GitHub</a></div>
       <div class="install"><code>brew install <span class="nw">astro-weights/tap/gravity</span></code><button class="copy" type="button">Copy</button><span class="sr" role="status"></span></div>
       <p class="meta">macOS arm64 · 22.2 MB</p>
@@ -74,23 +73,13 @@
 <pre><code>llama-completion -m Qwen3-VL-30B-A3B-Instruct-UD-Q4_K_XL.gguf \
   -p "Once upon a time" -n 128 --seed 1 --temp 0 -c 4096 \
   -ngl 99 -cmoe -fit off --no-repack \
-  --moe-cache-mib 4096 --gravity-stream</code></pre></figure>
-<p class="cap">Not run yet: cold start, a model larger than memory, other machines.</p>
-<p class="cap">Not built yet: models larger than memory, streamed from disk.</p></div></div>
+  --moe-cache-mib 4096 --gravity-stream</code></pre></figure></div></div>
 </div></section>
 
-<section class="sec"><div class="wrap"><div class="split">
-<div><h2 id="adds">What gravity adds</h2>
-<dl class="card rows" aria-labelledby="adds">
-<div><dt>Pinned files <code class="chip">--model-sha256</code></dt><dd>Wrong file, the server stops.</dd></div>
-<div><dt>Eval mode <code class="chip">--eval-mode</code></dt><dd>One slot, no cache, adapters at 0.</dd></div>
-<div><dt>Strict lora lists <code class="chip">HTTP 400</code></dt><dd>A bad entry is refused.</dd></div>
-<div><dt>Receipt <code class="chip">"gravity": {}</code></dt><dd>Strength and sha256 on every answer.</dd></div>
-</dl></div>
-<div><h2 id="det">Same answer, every run</h2>
+<section class="sec" aria-labelledby="det"><div class="wrap"><h2 id="det">Same answer, every run</h2>
 <div class="card"><div class="bars" style="--max:20"><h3>Answers identical on rerun</h3><div class="bar best" style="--v:20"><span>gravity</span><i></i><b>20 of 20</b></div><div class="bar" style="--v:20"><span>stock, 1 slot</span><i></i><b>20 of 20</b></div><div class="bar" style="--v:3"><span>stock, 4 slots</span><i></i><b>3 of 20</b></div></div></div>
-<p class="cap">Qwen3.5-9B · 20 prompts · Mac M3 Pro. <a href="/gravity/docs/explanation/measured/">Method</a></p></div>
-</div></div></section>
+<p class="cap">Qwen3.5-9B · 20 prompts · Mac M3 Pro. <a href="/gravity/docs/explanation/measured/">Method</a></p>
+</div></section>
 
 <section class="sec" aria-labelledby="models"><div class="wrap"><h2 id="models">Adapters</h2>
 <ul class="card rows list">
@@ -105,7 +94,7 @@
 <div class="actions"><a class="btn btn--primary" href="https://github.com/astro-weights/gravity/releases/download/gravity-v0.1.4/gravity-0.1.4-macos-arm64.tar.gz"><svg class="os" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a><a class="btn" href="https://github.com/astro-weights/gravity">GitHub</a></div>
 <div class="step"><span class="lab">Homebrew</span><div class="install"><code>brew install <span class="nw">astro-weights/tap/gravity</span></code><button class="copy" type="button">Copy</button><span class="sr" role="status"></span></div></div>
 <div class="step"><span class="lab">Install script · no sudo</span><div class="install"><code>curl -fsSL https://raw.githubusercontent.com/astro-weights/gravity/main/scripts/install.sh | sh</code><button class="copy" type="button">Copy</button><span class="sr" role="status"></span></div></div>
-<div class="step"><span class="lab">Then run an adapter · downloads base model and adapter, checks sha256</span><div class="install"><code>gravity run <span class="nw">qwen3.5-9b-terse</span></code><button class="copy" type="button">Copy</button><span class="sr" role="status"></span></div></div>
+<div class="step"><span class="lab">Then run an adapter</span><div class="install"><code>gravity run <span class="nw">qwen3.5-9b-terse</span></code><button class="copy" type="button">Copy</button><span class="sr" role="status"></span></div></div>
 <figure class="card code"><figcaption>Download · Apple silicon · unsigned</figcaption>
 <pre><code>tar xzf gravity-0.1.4-macos-arm64.tar.gz
 xattr -dr com.apple.quarantine gravity-0.1.4-macos-arm64
