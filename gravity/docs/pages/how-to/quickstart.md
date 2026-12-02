@@ -1,6 +1,6 @@
 # Quickstart
 
-Install gravity, run a GGUF model, then run Qwen 3.5 9B with our terse edit. Every command on this page was run with gravity 0.1.2 on a Mac with an Apple M3 Pro.
+Install gravity, run a GGUF model, then run Qwen 3.5 9B with our terse edit. Every command on this page was run with gravity 0.1.2 on a Mac with an Apple M3 Pro, and the web UI step with 0.1.3.
 
 ## 1. Install
 
@@ -26,7 +26,7 @@ Start the server:
 llama-server -m MODEL.gguf -ngl 99 --port 8080
 ```
 
-`-ngl 99` puts every layer on the GPU. Always pass `--port`: without it, gravity 0.1.2 listens on 9931.
+`-ngl 99` puts every layer on the GPU. Always pass `--port`: without it, gravity listens on 9931.
 
 The server speaks the OpenAI chat API:
 
@@ -36,7 +36,7 @@ curl http://127.0.0.1:8080/v1/chat/completions \
   -d '{"messages": [{"role": "user", "content": "What is 17 * 23?"}], "max_tokens": 1024}'
 ```
 
-The prebuilt macOS package has no web UI. `http://127.0.0.1:8080/` answers 404, so use the API or `llama-cli`.
+For the web UI, open http://127.0.0.1:8080 in a browser. The prebuilt macOS package includes it since 0.1.3; 0.1.2 and earlier have none.
 
 To download a model from Hugging Face and serve it in one step, give the repository instead of a file:
 
