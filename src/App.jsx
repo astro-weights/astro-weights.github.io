@@ -169,14 +169,7 @@ function Results() {
 }
 const LAYER = 'model.layers.1.mlp.down_proj'
 
-const AREAS = [
-  ['Edit core', 'Build low-rank edits, save and load them as PEFT LoRA adapters, apply them to transformers models, remove them again. Base weights are never modified.'],
-  ['Export', 'llama.cpp GGUF adapter, a merged GGUF from a base GGUF, and a model card.'],
-  ['Directions', 'Difference-of-means directions with a split-half gate.'],
-  ['Eval', 'A runner with graders, and paired eval statistics: base vs edit on the same items.'],
-  [GATE_RELEASED ? 'Gate' : 'Gate (coming in 0.3)', 'Checks an edit against at least 20 random edits of the same size on a confirm split, then scores it once on a sealed test. Verdict: confirmed, not significant or regressed; an edit that fails the pre-screens is screened out before any eval. Anything short of confirmed comes with the advice to keep the original weights.'],
-  ['Agent', <>An MCP server gives an agent a sandboxed numpy kernel and forward passes on base or edited weights, inside a budget. <code>astro-weights run CONFIG.toml</code> drives a whole run and exports the adapter.</>],
-]
+const AREAS = ['Edit core', 'Export', 'Directions', 'Eval', GATE_RELEASED ? 'Gate' : 'Gate (coming in 0.3)', 'Agent']
 
 const CODE = `import numpy as np
 from astro_weights.edits import Edit, masked_rank1
@@ -313,7 +306,7 @@ function Story() {
                 <a className="btn btn--primary" href={DOCS + 'tutorials/first-edit/'}>Read the docs</a>
               </div>
               <div className="enter" style={{ '--d': '320ms' }}><CopyInstall /></div>
-              <p className="gv-line enter" style={{ '--d': '380ms' }}>Run it in <a href={GRAVITY}>gravity</a>, our llama.cpp fork that checks the adapter's sha256 before it loads.</p>
+              <p className="gv-line enter" style={{ '--d': '380ms' }}>Run it in <a href={GRAVITY}>gravity</a>.</p>
               <div className="hero-band" aria-hidden="true" />
               {/* Readout: one hard fact on the first screen; wording from the approved 27B Results headline (DRAFT labels, Marketing) */}
 <div className="readout enter" style={{ '--d': '420ms' }}>
@@ -371,7 +364,6 @@ function GravityBand() {
     <section className="sec gv" id="gravity" aria-labelledby="h-gv">
       <div className="wrap gv__in">
         <h2 id="h-gv">Run it with gravity</h2>
-        <p className="gv__lead">gravity checks the base model and each adapter by sha256 before loading. In eval mode, every answer reports which adapter ran, at what strength.</p>
         <CopyInstall cmd="brew install astro-weights/tap/gravity" label="gravity install command" />
         <p className="gv__note">macOS on Apple silicon. Other platforms: build from source.</p>
         <div className="actions"><a className="btn btn--primary" href="https://astro-weights.dev/gravity/docs/how-to/install/">Install guide</a></div>
@@ -386,11 +378,10 @@ function More() {
       <div className="wrap">
         <h2 id="h-today">What it does today</h2>
         <ol className="steps">
-          {AREAS.map(([name, text], k) => (
+          {AREAS.map((name, k) => (
             <li key={name}>
               <span className="steps__n" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
               <h3>{name}</h3>
-              <p>{text}</p>
             </li>
           ))}
         </ol>
@@ -400,7 +391,6 @@ function More() {
             <pre className="code" tabIndex={0} aria-label="Quick look: Python example"><code><Code /></code></pre>
             <pre className="code code--out" tabIndex={0} aria-label="Output: astro-weights inspect"><code>{INSPECT.split('\n').map((l, i) => <span key={i} className={'ln' + (i === 0 ? ' ln--cmd' : l.startsWith('model.') ? ' ln--hl' : '')}>{l}{'\n'}</span>)}</code></pre>
           </div>
-          <p className="whyline"><b>Why LoRA.</b> Every serving stack already loads it: transformers, PEFT, vLLM, llama.cpp. No custom runtime. Drop the adapter to get the base model back.</p>
         </section>
       </div>
     </section>
