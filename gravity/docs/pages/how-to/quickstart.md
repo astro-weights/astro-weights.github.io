@@ -1,0 +1,122 @@
+# Quickstart
+
+Install gravity, run a GGUF model, then run Qwen 3.5 9B with our terse edit. Every command on this page was run with gravity 0.1.2 on a Mac with an Apple M3 Pro.
+
+## 1. Install
+
+With [Homebrew](https://brew.sh/):
+
+```bash
+brew install astro-weights/tap/gravity
+```
+
+Or with the install script, which needs no `sudo`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/astro-weights/gravity/main/scripts/install.sh | sh
+```
+
+Both give you `llama-server` and `llama-cli`. The prebuilt package is for macOS on Apple silicon. [Install on a Mac](install.md) has the details, and [Build from source](build.md) covers other platforms.
+
+## 2. Run any GGUF
+
+Start the server:
+
+```bash
+llama-server -m MODEL.gguf -ngl 99 --port 8080
+```
+
+`-ngl 99` puts every layer on the GPU. Always pass `--port`: without it, gravity 0.1.2 listens on 9931.
+
+The server speaks the OpenAI chat API:
+
+```bash
+curl http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"messages": [{"role": "user", "content": "What is 17 * 23?"}], "max_tokens": 1024}'
+```
+
+The prebuilt macOS package has no web UI. `http://127.0.0.1:8080/` answers 404, so use the API or `llama-cli`.
+
+To download a model from Hugging Face and serve it in one step, give the repository instead of a file:
+
+```bash
+llama-server -hf ggml-org/gemma-3-270m-GGUF -ngl 99 --port 8080
+```
+
+The form is `-hf <user>/<model>[:quant]`. The file goes into the Hugging Face cache (`~/.cache/huggingface/hub`).
+
+To ask one question in the terminal:
+
+```bash
+llama-cli -m MODEL.gguf -ngl 99 -p "What is 17 * 23?" -st
+```
+
+Leave out `-p` and `-st` to get an interactive chat. `/exit` ends it.
+
+## 3. Run Qwen 3.5 9B terse
+
+[glitch401/qwen3.5-9B-terse](https://huggingface.co/glitch401/qwen3.5-9B-terse) is Qwen3.5-9B with five weight matrices edited so that it answers math problems with fewer tokens. The model card reports -10.0% tokens on its MATH-500 confirm split. The saving does not carry over everywhere: on the full GSM8K test set the card reports -2.05 pp accuracy. Read the card before you rely on it.
+
+The downloads below use the [`hf` command](https://huggingface.co/docs/huggingface_hub/guides/cli) from Hugging Face.
+
+### A. One merged file
+
+```bash
+hf download glitch401/qwen3.5-9B-terse qwen3.5-9B-terse-Q4_K_M.gguf --local-dir .
+llama-server -m qwen3.5-9B-terse-Q4_K_M.gguf -ngl 99 -c 8192 --port 8080
+```
+
+This is the configuration the card evaluated, with the port added. The edit is always on.
+
+### B. Base model plus adapter
+
+This way the edit can be switched on and off per request, and every answer says which one it got.
+
+```bash
+hf download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-Q4_K_M.gguf --local-dir .
+hf download glitch401/qwen3.5-9B-terse qwen3.5-9B-terse-lora.gguf --local-dir .
+```
+
+```bash
+llama-server -m Qwen3.5-9B-Q4_K_M.gguf --lora qwen3.5-9B-terse-lora.gguf \
+  --model-sha256 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8 \
+  --lora-sha256 a518c0c21ded983875039c32e6540d04bac2109dabb77eb4a18e5e929dacccc6 \
+  --eval-mode -np 1 -ngl 99 -c 8192 --port 8080
+```
+
+Both hashes come from the model card. gravity checks the two files against them before loading and refuses to start on a mismatch.
+
+In eval mode the adapter starts at strength 0. Send a `lora` list to turn the edit on:
+
+```bash
+curl http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"messages": [{"role": "user", "content": "What is 17 * 23?"}], "max_tokens": 1024, "lora": [{"id": 0, "scale": 1}]}'
+```
+
+And the same request with the edit off:
+
+```bash
+curl http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"messages": [{"role": "user", "content": "What is 17 * 23?"}], "max_tokens": 1024, "lora": [{"id": 0, "scale": 0}]}'
+```
+
+Each answer carries a `gravity` object, the receipt. Its `lora` list reports the strength that ran. With scale 1:
+
+```json
+"lora": [{"id": 0, "scale": 1.0, "sha256": "a518c0c21ded983875039c32e6540d04bac2109dabb77eb4a18e5e929dacccc6"}]
+```
+
+With scale 0:
+
+```json
+"lora": [{"id": 0, "scale": 0.0, "sha256": "a518c0c21ded983875039c32e6540d04bac2109dabb77eb4a18e5e929dacccc6"}]
+```
+
+A request with no `lora` field runs at scale 0, and the receipt says so. [Flags and fields](../reference/flags-and-fields.md) lists the rest of the receipt.
+
+## 4. Run your own adapter
+
+[Evaluate an adapter](evaluate-adapter.md) shows how to export an adapter with astro-weights, pin it, and run both arms.

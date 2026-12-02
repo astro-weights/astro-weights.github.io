@@ -12,7 +12,7 @@ extra_css = ["assets/brand.css", "assets/gravity.css"]
 extra_javascript = ["assets/home-link.js"]
 nav = [
   { "Home" = "index.md" },
-  { "How-to" = ["how-to/install.md", "how-to/build.md", "how-to/evaluate-adapter.md", "how-to/stream-moe-experts.md"] },
+  { "How-to" = ["how-to/quickstart.md", "how-to/install.md", "how-to/build.md", "how-to/evaluate-adapter.md", "how-to/stream-moe-experts.md"] },
   { "Reference" = ["reference/flags-and-fields.md", "reference/upstream.md"] },
   { "Explanation" = ["explanation/what-gravity-adds.md", "explanation/measured.md", "explanation/what-gravity-is-not.md"] },
 ]
