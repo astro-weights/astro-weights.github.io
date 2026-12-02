@@ -27,3 +27,5 @@ These are on the roadmap, not in the code:
 - Running models larger than memory with bounded RAM. Expert streaming reads from the file, but warmup and prompt processing still read experts through the mmap, so the page cache still fills.
 - Windows builds.
 - Measurements on more machines and models.
+
+To build adapters for gravity, see the [astro-weights library docs](https://astro-weights.dev/docs/).
