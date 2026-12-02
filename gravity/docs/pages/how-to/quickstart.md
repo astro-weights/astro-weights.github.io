@@ -1,6 +1,6 @@
 # Quickstart
 
-Install gravity, run a GGUF model, then run Qwen 3.5 9B with our terse edit. Every command on this page was run with gravity 0.1.2 on a Mac with an Apple M3 Pro, and the web UI step with 0.1.3.
+Install gravity, run a GGUF model, then run Qwen 3.5 9B with our terse edit. Every command on this page was run with gravity 0.1.4 on a Mac with an Apple M3 Pro.
 
 ## 1. Install
 
@@ -16,14 +16,14 @@ Or with the install script, which needs no `sudo`:
 curl -fsSL https://raw.githubusercontent.com/astro-weights/gravity/main/scripts/install.sh | sh
 ```
 
-Both give you `llama-server` and `llama-cli`. The prebuilt package is for macOS on Apple silicon. [Install on a Mac](install.md) has the details, and [Build from source](build.md) covers other platforms.
+Both give you one command, `gravity`: `gravity serve` runs the server and `gravity cli` runs the terminal chat. They pass their arguments to gravity's `llama-server` and `llama-cli`. The prebuilt package is for macOS on Apple silicon. [Install on a Mac](install.md) has the details, and [Build from source](build.md) covers other platforms.
 
 ## 2. Run any GGUF
 
 Start the server:
 
 ```bash
-llama-server -m MODEL.gguf -ngl 99 --port 8080
+gravity serve -m MODEL.gguf -ngl 99 --port 8080
 ```
 
 `-ngl 99` puts every layer on the GPU. Always pass `--port`: without it, gravity listens on 9931.
@@ -36,12 +36,12 @@ curl http://127.0.0.1:8080/v1/chat/completions \
   -d '{"messages": [{"role": "user", "content": "What is 17 * 23?"}], "max_tokens": 1024}'
 ```
 
-For the web UI, open http://127.0.0.1:8080 in a browser. The prebuilt macOS package includes it since 0.1.3; 0.1.2 and earlier have none.
+For the web UI, open http://127.0.0.1:8080 in a browser. The prebuilt macOS package includes it since 0.1.3.
 
 To download a model from Hugging Face and serve it in one step, give the repository instead of a file:
 
 ```bash
-llama-server -hf ggml-org/gemma-3-270m-GGUF -ngl 99 --port 8080
+gravity serve -hf ggml-org/gemma-3-270m-GGUF -ngl 99 --port 8080
 ```
 
 The form is `-hf <user>/<model>[:quant]`. The file goes into the Hugging Face cache (`~/.cache/huggingface/hub`).
@@ -49,7 +49,7 @@ The form is `-hf <user>/<model>[:quant]`. The file goes into the Hugging Face ca
 To ask one question in the terminal:
 
 ```bash
-llama-cli -m MODEL.gguf -ngl 99 -p "What is 17 * 23?" -st
+gravity cli -m MODEL.gguf -ngl 99 -p "What is 17 * 23?" -st
 ```
 
 Leave out `-p` and `-st` to get an interactive chat. `/exit` ends it.
@@ -64,7 +64,7 @@ The downloads below use the [`hf` command](https://huggingface.co/docs/huggingfa
 
 ```bash
 hf download glitch401/qwen3.5-9B-terse qwen3.5-9B-terse-Q4_K_M.gguf --local-dir .
-llama-server -m qwen3.5-9B-terse-Q4_K_M.gguf -ngl 99 -c 8192 --port 8080
+gravity serve -m qwen3.5-9B-terse-Q4_K_M.gguf -ngl 99 -c 8192 --port 8080
 ```
 
 This is the configuration the card evaluated, with the port added. The edit is always on.
@@ -79,7 +79,7 @@ hf download glitch401/qwen3.5-9B-terse qwen3.5-9B-terse-lora.gguf --local-dir .
 ```
 
 ```bash
-llama-server -m Qwen3.5-9B-Q4_K_M.gguf --lora qwen3.5-9B-terse-lora.gguf \
+gravity serve -m Qwen3.5-9B-Q4_K_M.gguf --lora qwen3.5-9B-terse-lora.gguf \
   --model-sha256 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8 \
   --lora-sha256 a518c0c21ded983875039c32e6540d04bac2109dabb77eb4a18e5e929dacccc6 \
   --eval-mode -np 1 -ngl 99 -c 8192 --port 8080

@@ -1,11 +1,11 @@
 # Evaluate an adapter with astro-weights
 
-Serve the base GGUF and the adapter GGUF on one server. Pin both files. Eval mode forces one slot (`-np 1`), which is what gives byte-identical reruns.
+Serve the base GGUF and the adapter GGUF on one server. Pin both files. Built from source, run `build/bin/llama-server` in place of `gravity serve`. Eval mode forces one slot (`-np 1`), which is what gives byte-identical reruns.
 
 ```bash
 astro-weights export ADAPTER_DIR --gguf adapter.gguf --arch qwen35   # prints the adapter sha256
 shasum -a 256 base.gguf                                              # base sha256
-build/bin/llama-server -m base.gguf --lora adapter.gguf \
+gravity serve -m base.gguf --lora adapter.gguf \
   --model-sha256 BASE_SHA256 --lora-sha256 ADAPTER_SHA256 \
   --eval-mode -np 1 -ngl 99 --port 8080
 ```

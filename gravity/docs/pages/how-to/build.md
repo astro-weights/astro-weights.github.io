@@ -34,4 +34,4 @@ If nvcc rejects your gcc (CUDA toolkit and host compiler versions do not match, 
 CUDAHOSTCXX=/usr/bin/g++ cmake -B build -DGGML_NATIVE=OFF -DGGML_CUDA=ON -DLLAMA_USE_PREBUILT_UI=OFF
 ```
 
-The binaries are `build/bin/llama-server` and `build/bin/llama-cli`. For more CUDA options and for Vulkan, HIP and other backends, see [docs/build.md](https://github.com/astro-weights/gravity/blob/main/docs/build.md). `-DLLAMA_USE_PREBUILT_UI=OFF` skips the web UI download, so the server has no web UI.
+The binaries are `build/bin/llama-server` and `build/bin/llama-cli`. A source build has no `gravity` command: where the docs say `gravity serve`, run `build/bin/llama-server`, and for `gravity cli`, `build/bin/llama-cli`. For more CUDA options and for Vulkan, HIP and other backends, see [docs/build.md](https://github.com/astro-weights/gravity/blob/main/docs/build.md). `-DLLAMA_USE_PREBUILT_UI=OFF` skips the web UI download, so the server has no web UI.
