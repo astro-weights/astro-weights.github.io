@@ -35,7 +35,7 @@
 .aw-nav a:hover, .aw-foot nav a:hover, .aw-nav a[aria-current] { color: #F2F4F8; }
 .aw-nav a:hover::after, .aw-foot nav a:hover::after, .aw-nav a[aria-current]::after { transform: scaleX(1); }
 @media (max-width: 859px) { .md-header__title { display: none; } }
-@media (max-width: 419px) { .aw-word { display: none; } .aw-nav { margin-left: 4px; } .aw-nav a { padding: 0 6px; font-size: .7rem; } .aw-nav a::after { left: 6px; right: 6px; } } /* 390: menu, four links, palette, search; wordmark and Adapters, Results, PyPI in footer/drawer */
+@media (max-width: 419px) { .aw-word { display: none; } .aw-nav { margin-left: 4px; } .aw-nav a { padding: 0 6px; font-size: .7rem; } .aw-nav a::after { left: 6px; right: 6px; } } /* 390: menu, GitHub, palette, search; wordmark and Adapters, Results, PyPI in footer/drawer */
 .md-header__source { display: none; } @media (min-width: 100em) { .md-header__source { display: block; } } /* gravity repo link where it fits; drawer carries it below */
 .aw-foot { display: grid; gap: 4px 24px; align-items: center; padding: 20px .8rem 28px; border-top: 1px solid rgb(242 244 248 / .16); color: #F2F4F8; font-size: .8rem; }
 .aw-foot p { margin: 0; } .aw-foot__legal { color: #A4ADBA; } .aw-foot__legal a { color: inherit; text-decoration: underline; }
