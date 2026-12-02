@@ -16,7 +16,7 @@ nav = [
   { "Library docs" = "/docs/" },
   { "gravity docs" = [
     { "Home" = "index.md" },
-    { "How-to" = ["how-to/quickstart.md", "how-to/install.md", "how-to/build.md", "how-to/evaluate-adapter.md", "how-to/stream-moe-experts.md"] },
+    { "How-to" = ["how-to/quickstart.md", "how-to/click.md", "how-to/install.md", "how-to/build.md", "how-to/evaluate-adapter.md", "how-to/stream-moe-experts.md"] },
     { "Reference" = ["reference/flags-and-fields.md", "reference/upstream.md"] },
     { "Explanation" = ["explanation/what-gravity-adds.md", "explanation/measured.md", "explanation/what-gravity-is-not.md"] },
   ] },
