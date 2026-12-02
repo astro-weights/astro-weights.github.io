@@ -68,9 +68,40 @@ function adapterPages() {
   }
 }
 
+// /gravity/: download link, unpack commands, sha256 and size follow gravity's latest release (GitHub API, read at build;
+// the site rebuilds daily). API down or no macOS asset: the page keeps the release written in public/gravity/index.html.
+function gravityRelease() {
+  return {
+    name: 'gravity-release',
+    apply: 'build',
+    async writeBundle({ dir }) {
+      const f = dir + '/gravity/index.html'
+      const html = readFileSync(f, 'utf8')
+      const old = html.match(/gravity-(\d+\.\d+\.\d+)-macos-arm64\.tar\.gz/)?.[1]
+      if (!old) throw new Error('gravity page: no gravity-x.y.z-macos-arm64.tar.gz link')
+      let rel
+      try {
+        const r = await fetch('https://api.github.com/repos/astro-weights/gravity/releases/latest', { signal: AbortSignal.timeout(20000) })
+        if (!r.ok) throw new Error('HTTP ' + r.status)
+        rel = await r.json()
+      } catch (e) { return console.warn(`gravity-release: API failed (${e.message}), page keeps ${old}`) }
+      const v = rel.tag_name?.match(/^gravity-v(\d+\.\d+\.\d+)$/)?.[1]
+      const a = rel.assets?.find((x) => x.name === `gravity-${v}-macos-arm64.tar.gz`)
+      const sha = a?.digest?.match(/^sha256:([0-9a-f]{64})$/)?.[1]
+      if (!v || !sha) return console.warn(`gravity-release: ${rel.tag_name} has no macOS tarball with digest, page keeps ${old}`)
+      const out = html
+        .replace(new RegExp(`gravity-(v?)${old.replace(/\./g, '\\.')}`, 'g'), (_, p) => `gravity-${p}${v}`)
+        .replace(/(class="cap sha">sha256 <span class="mono">)[0-9a-f]{64}/, (_, p) => p + sha)
+        .replace(/(macOS arm64 · )[\d.]+ MB/, (_, p) => p + (a.size / 1e6).toFixed(1) + ' MB')
+      if (!out.includes(`releases/download/gravity-v${v}/gravity-${v}-macos-arm64.tar.gz`) || !out.includes(sha)) throw new Error('gravity-release: page not rewritten for ' + v)
+      writeFileSync(f, out)
+    },
+  }
+}
+
 export default defineConfig({
   base: '/',
-  plugins: [react(), adapterPages()],
+  plugins: [react(), adapterPages(), gravityRelease()],
   define: { __AW_VERSION__: JSON.stringify(version) },
   build: { outDir: 'dist', emptyOutDir: true },
 })

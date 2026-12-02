@@ -259,7 +259,7 @@ h1 .lg { text-transform: uppercase; color: var(--gold); }
 }
 .btn .os { margin-right: 8px; margin-top: -3px; }
 .install { margin-top: 20px; display: inline-flex; align-items: stretch; max-width: 100%; background: rgb(13 17 23 / 0.82); border: 1px solid rgb(242 244 248 / 0.3); border-radius: 4px; }
-.install code { display: flex; align-items: center; padding: 0 16px; font-size: 0.95rem; min-height: 48px; white-space: nowrap; overflow-x: auto; }
+.install code { display: flex; align-items: center; padding: 0 16px; font-size: 0.95rem; min-height: 48px; white-space: nowrap; overflow-x: auto; column-gap: 1ch; } /* flex drops the space before .nw */
 .copy { min-width: 76px; min-height: 48px; padding: 0 16px; background: transparent; color: var(--link); border: 0; border-left: 1px solid rgb(242 244 248 / 0.3); font: 600 0.95rem/1 var(--display); cursor: pointer; transition: color 0.15s, background-color 0.15s; }
 .copy:hover { background: rgb(168 130 255 / 0.14); color: #fff; }
 .copy:active { transform: scale(0.985); }

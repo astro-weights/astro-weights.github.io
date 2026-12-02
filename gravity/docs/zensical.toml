@@ -10,14 +10,19 @@ copyright = 'MIT. Logo based on Noto Emoji, Copyright Google LLC, Apache-2.0. <a
 docs_dir = "pages"
 extra_css = ["assets/brand.css", "assets/gravity.css"]
 extra_javascript = ["assets/home-link.js"]
+# Top tabs, same in library docs (scripts/build-site.sh): absolute paths, so they cross the separate builds.
 nav = [
-  { "Home" = "index.md" },
-  { "How-to" = ["how-to/quickstart.md", "how-to/install.md", "how-to/build.md", "how-to/evaluate-adapter.md", "how-to/stream-moe-experts.md"] },
-  { "Reference" = ["reference/flags-and-fields.md", "reference/upstream.md"] },
-  { "Explanation" = ["explanation/what-gravity-adds.md", "explanation/measured.md", "explanation/what-gravity-is-not.md"] },
+  { "astro-weights" = "/" },
+  { "Library docs" = "/docs/" },
+  { "gravity docs" = [
+    { "Home" = "index.md" },
+    { "How-to" = ["how-to/quickstart.md", "how-to/install.md", "how-to/build.md", "how-to/evaluate-adapter.md", "how-to/stream-moe-experts.md"] },
+    { "Reference" = ["reference/flags-and-fields.md", "reference/upstream.md"] },
+    { "Explanation" = ["explanation/what-gravity-adds.md", "explanation/measured.md", "explanation/what-gravity-is-not.md"] },
+  ] },
 ]
 [project.extra]
-homepage = "https://astro-weights.dev/gravity/"
+homepage = "/gravity/"
 scope = "/"
 [project.extra.consent]
 title = "Cookies on astro-weights.dev"
@@ -28,7 +33,7 @@ provider = "custom"
 custom_dir = "overrides"
 logo = "assets/logo.svg"
 favicon = "assets/logo.svg"
-features = ["content.code.copy", "navigation.sections", "navigation.footer"]
+features = ["navigation.tabs", "content.code.copy", "navigation.sections", "navigation.footer"]
 [[project.theme.palette]]
 scheme = "slate"
 primary = "custom"
