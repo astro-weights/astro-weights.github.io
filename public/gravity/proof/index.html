@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>gravity proof: benchmarks and raw logs | astro-weights</title>
+<meta name="description" content="gravity benchmarks: every number with its hardware, flags, run count and raw log.">
+<link rel="canonical" href="https://astro-weights.dev/gravity/proof/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="astro-weights">
+<meta property="og:title" content="gravity: run LARGE models on consumer hardware">
+<meta property="og:description" content="llama.cpp fork by astro-weights. Pinned files, eval mode, strict lora lists, and a receipt with every answer.">
+<meta property="og:url" content="https://astro-weights.dev/gravity/proof/">
+<meta property="og:image" content="https://astro-weights.dev/gravity/social-preview.png">
+<meta property="og:image:alt" content="gravity, by astro-weights: run LARGE models on consumer hardware.">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Same consent-gated Google Tag Manager as the home page; one choice in localStorage "/.__consent" covers the site.
+  try { if ((JSON.parse(localStorage.getItem('/.__consent')) || {}).analytics) { window.dataLayer = []; var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRNWLJXF'; document.head.appendChild(s); } } catch (e) {}
+</script>
+<link rel="icon" href="/shared/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/gravity/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+.ph { font: 600 clamp(2.4rem, 1.6rem + 3vw, 3.6rem)/1.05 var(--display); letter-spacing: -0.02em; }
+.tw { margin-top: 16px; overflow-x: auto; }
+.tw table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tw th, .tw td { padding: 12px 20px; text-align: left; white-space: nowrap; }
+.tw thead th { color: var(--dim); font-weight: 400; }
+.tw tbody tr { border-top: 1px solid var(--line); }
+.tw td { color: var(--dim); font-family: var(--mono, ui-monospace, monospace); }
+</style>
+</head>
+<body>
+<header class="top top--hub"><a class="word" href="/">astro-weights</a><nav aria-label="Main"><a href="/gravity/" aria-current="true">gravity</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="https://github.com/astro-weights/astro-weights">GitHub</a></nav></header>
+<!-- Skeleton (gravity issue 8). Every TODO waits for a log in the gravity repo; no number goes here without one.
+     noindex and unlinked until then. -->
+<main>
+<section class="sec" aria-labelledby="h1"><div class="wrap">
+<h1 id="h1" class="ph">gravity proof</h1>
+<p class="lede">Every number on this page has its hardware, flags, run count and raw log next to it.</p>
+<p class="cap">Draft. Numbers land with their logs. <a href="/gravity/docs/explanation/measured/">Method</a></p>
+</div></section>
+
+<section class="sec" aria-labelledby="moe"><div class="wrap">
+<h2 id="moe">Models larger than memory</h2>
+<p class="cap">Same machine, three ways to run one MoE model.</p>
+<div class="card tw"><table><caption class="vh">Setup</caption><thead><tr><th scope="col"></th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Hardware</th><td>TODO</td></tr><tr><th scope="row">Drive</th><td>TODO</td></tr><tr><th scope="row">Model and quant</th><td>TODO</td></tr><tr><th scope="row">gravity build</th><td>TODO</td></tr><tr><th scope="row">Flags</th><td>TODO</td></tr><tr><th scope="row">Runs per number</th><td>TODO</td></tr><tr><th scope="row">Raw logs</th><td>TODO</td></tr></tbody></table></div>
+<div class="card tw"><table><caption class="vh">MoE results</caption><thead><tr><th scope="col"></th><th scope="col">gravity stream</th><th scope="col">upstream mmap</th><th scope="col">experts on CPU</th></tr></thead><tbody><tr><th scope="row">Generation, tokens/s</th><td>TODO</td><td>TODO</td><td>TODO</td></tr><tr><th scope="row">Prompt, tokens/s</th><td>TODO</td><td>TODO</td><td>TODO</td></tr><tr><th scope="row">Expert cache hit rate</th><td>TODO</td><td>TODO</td><td>TODO</td></tr><tr><th scope="row">Bytes read per token</th><td>TODO</td><td>TODO</td><td>TODO</td></tr><tr><th scope="row">Runs</th><td>TODO</td><td>TODO</td><td>TODO</td></tr></tbody></table></div>
+</div></section>
+
+<section class="sec" aria-labelledby="lora"><div class="wrap">
+<h2 id="lora">Adapter at runtime vs merged weights</h2>
+<p class="cap">Output tokens/s, % against merged weights on the same engine.</p>
+<div class="card tw"><table><caption class="vh">Setup</caption><thead><tr><th scope="col"></th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Hardware</th><td>TODO</td></tr><tr><th scope="row">Model and quant</th><td>TODO</td></tr><tr><th scope="row">gravity build</th><td>TODO</td></tr><tr><th scope="row">Flags</th><td>TODO</td></tr><tr><th scope="row">Runs per number</th><td>TODO</td></tr><tr><th scope="row">Raw logs</th><td>TODO</td></tr></tbody></table></div>
+<div class="card tw"><table><caption class="vh">LoRA serving results</caption><thead><tr><th scope="col"></th><th scope="col">1 request</th><th scope="col">8 at once</th><th scope="col">32 at once</th></tr></thead><tbody><tr><th scope="row">merged</th><td>TODO</td><td>TODO</td><td>TODO</td></tr><tr><th scope="row">base, adapter off</th><td>TODO</td><td>TODO</td><td>TODO</td></tr><tr><th scope="row">1 adapter</th><td>TODO</td><td>TODO</td><td>TODO</td></tr><tr><th scope="row">8 adapters mixed</th><td>TODO</td><td>TODO</td><td>TODO</td></tr></tbody></table></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap foot__in">
+  <div class="foot__id"><img src="/shared/logo.svg" width="32" height="32" alt="astro-weights astronaut logo"><a class="word" href="/">astro-weights</a></div>
+  <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/adapters/">Adapters</a><a href="/results/">Results</a><a href="/blog/">Blog</a><a href="/gravity/">gravity</a><a href="https://github.com/astro-weights/astro-weights">GitHub</a><a href="https://pypi.org/project/astro-weights/">PyPI</a><a href="https://github.com/astro-weights/astro-weights/blob/main/CHANGELOG.md">Changelog</a></nav>
+  <p class="foot__status">MIT licence. Follows upstream llama.cpp. No telemetry.</p>
+  <p class="foot__legal">Logo based on Noto Emoji, Copyright Google LLC, Apache-2.0. <a href="/#__consent">Cookie settings</a> · <a href="/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>
