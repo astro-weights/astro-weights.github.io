@@ -48,7 +48,7 @@ gravity click --show 5 "the Save button"
 
 The first run asks macOS for what is missing, opens System Settings, prints which toggles to switch on, and exits with code 3. Switch them on for "Gravity Click", then run `gravity click` again. You do not need to restart the terminal.
 
-"Gravity Click" is ad-hoc signed for now, so macOS may treat an updated build as a new app. If `gravity click` asks again after an update, switch the toggles off and on again. A stable signature is planned.
+Release builds sign "Gravity Click" with the project's self-signed certificate, the same one every release, so the toggles stay on across updates. If you used an ad-hoc build before the first signed release, switch the toggles on once more after updating: macOS sees a new signature. A build from source is ad-hoc signed, and macOS treats each new build as a new app; if `gravity click` asks again after a rebuild, switch the toggles off and on again.
 
 ## Options
 
