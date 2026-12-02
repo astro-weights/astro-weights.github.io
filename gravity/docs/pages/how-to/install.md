@@ -8,7 +8,7 @@ gravity 0.1.1 has one prebuilt package, for macOS on Apple silicon (arm64). On o
 brew install astro-weights/tap/gravity
 ```
 
-The formula conflicts with Homebrew's `llama.cpp`, because both install `llama-server` and `llama-cli`. Run `brew uninstall llama.cpp` first.
+The formula conflicts with Homebrew's `llama.cpp`, because both install `llama-server` and `llama-cli`. If you have `llama.cpp`, run `brew unlink llama.cpp` first; `brew link llama.cpp` switches back.
 
 ## Install script
 
