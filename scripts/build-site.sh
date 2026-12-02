@@ -37,6 +37,29 @@ assert nav.search(main) and nav.search(tag), "nav block not found"
 open(sys.argv[2], "w").write(nav.sub(lambda _: nav.search(tag).group(0), main))
 PY
 
+# Repo facts (release, stars, forks) for the docs header, read once at build. The theme would fetch them in the
+#   browser only with a "github" consent our banner never asks, so they never showed. Rendered by the library's
+#   overrides/partials/source.html. API down: no facts, build goes on.
+facts() {
+  python3 - "$1" "$2" <<'PY'
+import json, re, sys, urllib.request
+p, repo = sys.argv[1:]
+get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request("https://api.github.com/repos/" + repo + u, headers={"Accept": "application/vnd.github+json"}), timeout=20))
+try:
+    r = get("")
+    try:
+        tag = get("/releases/latest")["tag_name"]
+    except Exception:
+        tag = None
+except Exception as e:
+    sys.exit(print(f"repo facts for {repo} skipped: {e}", file=sys.stderr))
+n = lambda x: f"{x / 1000:.1f}k" if x >= 1000 else str(x)  # theme's own short form
+facts = ([f'version = "{tag}"'] if tag else []) + [f'stars = "{n(r["stargazers_count"])}"', f'forks = "{n(r["forks_count"])}"']
+t = open(p).read()
+assert re.search(r"^\[project\.extra\]$", t, re.M), "[project.extra] not found in " + p
+open(p, "w").write(re.sub(r"^\[project\.extra\]$", lambda m: m.group(0) + "\nrepo_facts = { " + ", ".join(facts) + " }", t, count=1, flags=re.M))
+PY
+}
 # Top tabs shared with gravity docs (gravity/docs/zensical.toml): library nav goes under "Library docs".
 #   Done here, not in the library config, so stable docs (nav from the tag) get them too.
 tabs() {
@@ -53,11 +76,13 @@ open(p, "w").write(feat.sub('features = ["navigation.tabs", ', t, count=1))
 PY
 }
 tabs "$STABLE/zensical.toml"
+facts "$STABLE/zensical.toml" astro-weights/astro-weights
 
 # 1. docs -> $STABLE/site/; dev docs -> $LIB/site/ (own site_url, so links and canonicals are rooted at /docs/dev/)
 (cd "$STABLE" && uv run --only-group docs zensical build --strict --clean)
 sed 's|^site_url = .*|site_url = "https://astro-weights.dev/docs/dev/"|' "$LIB/zensical.toml" > "$LIB/zensical.dev.toml"
 tabs "$LIB/zensical.dev.toml"
+facts "$LIB/zensical.dev.toml" astro-weights/astro-weights
 (cd "$LIB" && uv run --only-group docs zensical build -f zensical.dev.toml --strict --clean)
 
 # 1b. blog -> $LIB/site-blog/. Own config, so its links and canonical URLs are rooted at /blog/.
@@ -77,7 +102,9 @@ cp -R "$LIB/overrides" "$GD/overrides"
 sed -i.bak 's#astro-weights.dev/social-preview.png#astro-weights.dev/gravity/social-preview.png#' "$GD/overrides/main.html" && rm "$GD/overrides/main.html.bak"
 cp -R "$GD/theme/." "$GD/overrides/"  # gravity header/footer partials (main-site nav) on top of library chrome
 cp "$LIB/docs/assets/brand.css" "$LIB/docs/assets/logo.svg" "$GD/pages/assets/"
-(cd "$LIB" && uv run --only-group docs zensical build -f "$GD/zensical.toml" --strict --clean)
+cp "$GD/zensical.toml" "$GD/zensical.build.toml"  # build copy: facts are not committed
+facts "$GD/zensical.build.toml" astro-weights/gravity
+(cd "$LIB" && uv run --only-group docs zensical build -f "$GD/zensical.build.toml" --strict --clean)
 
 # 2. landing -> dist/
 npm ci && npx vite build
