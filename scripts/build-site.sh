@@ -37,9 +37,27 @@ assert nav.search(main) and nav.search(tag), "nav block not found"
 open(sys.argv[2], "w").write(nav.sub(lambda _: nav.search(tag).group(0), main))
 PY
 
+# Top tabs shared with gravity docs (gravity/docs/zensical.toml): library nav goes under "Library docs".
+#   Done here, not in the library config, so stable docs (nav from the tag) get them too.
+tabs() {
+  python3 - "$1" <<'PY'
+import re, sys
+p = sys.argv[1]
+t = open(p).read()
+nav = re.compile(r"^nav = \[\n(.*?)^\]$", re.S | re.M)
+feat = re.compile(r"^features = \[", re.M)
+assert nav.search(t) and feat.search(t), "nav or features not found in " + p
+inner = "".join("  " + l + "\n" for l in nav.search(t).group(1).splitlines())
+t = nav.sub(lambda _: 'nav = [\n  { "astro-weights" = "/" },\n  { "Library docs" = [\n' + inner + '  ] },\n  { "gravity docs" = "/gravity/docs/" },\n]', t)
+open(p, "w").write(feat.sub('features = ["navigation.tabs", ', t, count=1))
+PY
+}
+tabs "$STABLE/zensical.toml"
+
 # 1. docs -> $STABLE/site/; dev docs -> $LIB/site/ (own site_url, so links and canonicals are rooted at /docs/dev/)
 (cd "$STABLE" && uv run --only-group docs zensical build --strict --clean)
 sed 's|^site_url = .*|site_url = "https://astro-weights.dev/docs/dev/"|' "$LIB/zensical.toml" > "$LIB/zensical.dev.toml"
+tabs "$LIB/zensical.dev.toml"
 (cd "$LIB" && uv run --only-group docs zensical build -f zensical.dev.toml --strict --clean)
 
 # 1b. blog -> $LIB/site-blog/. Own config, so its links and canonical URLs are rooted at /blog/.
