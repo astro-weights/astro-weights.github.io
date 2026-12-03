@@ -16,7 +16,7 @@ Or with the install script, which needs no `sudo`:
 curl -fsSL https://raw.githubusercontent.com/astro-weights/gravity/main/scripts/install.sh | sh
 ```
 
-Both give you one command, `gravity`: `gravity run` downloads and serves a published adapter, `gravity serve` runs the server and `gravity cli` runs the terminal chat. `gravity serve` and `gravity cli` pass their arguments to gravity's `llama-server` and `llama-cli`. The prebuilt package is for macOS on Apple silicon. [Install on a Mac](install.md) has the details, and [Build from source](build.md) covers other platforms.
+Both give you one command, `gravity`: `gravity run` downloads and serves a published adapter, `gravity serve` runs the server and `gravity cli` runs the terminal chat. `gravity serve` and `gravity cli` pass their arguments to gravity's `llama-server` and `llama-cli`. Prebuilt packages are for macOS on Apple silicon and, since 0.1.6, Linux x86_64 (CPU only). [Install](install.md) has the details, and [Build from source](build.md) covers other platforms.
 
 ## 2. Run Qwen 3.5 9B terse
 
@@ -57,7 +57,7 @@ gravity run qwen3.5-9b-terse --eval -- --port 8080
 
 The adapter then starts at strength 0 until a request sets `lora`, and every answer carries a receipt. The requests and the receipt are in [step 4](#4-run-qwen-35-9b-terse-by-hand), option B.
 
-`gravity run` is in the prebuilt macOS package since 0.1.5. A source build has no `gravity` command, so use step 4 there.
+`gravity run` is in the prebuilt macOS package since 0.1.5 and the Linux package since 0.1.6. A source build has no `gravity` command, so use step 4 there.
 
 ## 3. Run any GGUF
 
