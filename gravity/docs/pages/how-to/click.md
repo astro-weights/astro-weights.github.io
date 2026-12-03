@@ -1,12 +1,12 @@
 # Click on screen (macOS)
 
-`gravity click` is on `main` and ships in the next release. 0.1.5 does not have it, so you need a build of `main` until then.
+`gravity click` is in the macOS package since 0.1.6.
 
 `gravity click "INSTRUCTION"` takes a screenshot of your main display and asks a running Granite Vision or Qwen3.5-4B server where INSTRUCTION is. It then shows a red dot there. You press Return to click on the dot. It runs on macOS only.
 
 ## 1. Start a model server
 
-`gravity click` never starts a server. It sends the screenshot to one that is already running, at http://127.0.0.1:9931 unless you pass `--url`.
+`gravity click` never starts a server. It sends the screenshot to one that is already running, at http://127.0.0.1:9931 unless you pass `--server` (see [A server on another machine](#a-server-on-another-machine)).
 
 It picks a profile (prompt and answer format) from the model name the server reports: a name containing `qwen` gets the Qwen profile, any other name gets Granite. `--profile granite` or `--profile qwen` overrides.
 
@@ -43,6 +43,24 @@ gravity click --show 5 "the Save button"
 
 `--dry-run` prints one JSON line with no dot: the model's reply, `profile`, `preset`, the box (Granite only) and the screen `point`. `--show 5` shows the dot for 5 s, then exits.
 
+## A server on another machine
+
+On `main`, not in a release yet: 0.1.6 does not have `--server` or `--api-key`, so you need a build of `main` for this section.
+
+`--server URL` sends the screenshot to a server on another machine, for example one you [host on your own GPU](host.md). `--api-key KEY` adds `Authorization: Bearer KEY` to each request.
+
+```bash
+export GRAVITY_API_KEY=KEY
+gravity click --server https://gpu-box.example "the Save button"
+```
+
+- `GRAVITY_BASE_URL` and `GRAVITY_API_KEY` set the same from the environment; the flags win. A key in the environment does not show in the process list.
+- `--url` still works and is the same as `--server`. A trailing `/v1` is fine.
+- Every run sends a screenshot of your screen to that server. The first time for each server (`scheme://host:port`), gravity click asks in the terminal; type `yes` to allow it. The answer is kept in `~/Library/Application Support/gravity/remote-hosts`. Without it, nothing is sent and gravity click exits.
+- With a key over plain `http`, gravity click warns that the key and the screenshots are not encrypted. Use an `https` URL.
+- Redirects are not followed, so the screenshot and the key go only to the server you allowed.
+- A server on this machine (127.x, `localhost`, `::1`) needs no answer.
+
 ## Speed and precision
 
 By default `gravity click` asks twice: once on the whole screenshot, then on a zoomed-in crop around the first answer. The second pass lands more often on small targets and takes longer. `--no-zoom` asks once.
@@ -74,7 +92,8 @@ Release builds sign "Gravity Click" with the project's self-signed certificate, 
 
 | Option | What it does |
 |---|---|
-| `--url URL` | server to ask (default http://127.0.0.1:9931) |
+| `--server URL` | server to ask (default http://127.0.0.1:9931, or `GRAVITY_BASE_URL`); `--url` is the same |
+| `--api-key KEY` | send `Authorization: Bearer KEY` (or `GRAVITY_API_KEY`) |
 | `--dry-run` | print the result as one JSON line; no dot, no click |
 | `--show SECONDS` | show the dot that long, then exit; never clicks |
 | `--no-zoom` | ask once; skip the zoomed second pass |
