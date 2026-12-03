@@ -18,7 +18,7 @@ gravity serve -m MODEL.gguf --mmproj MMPROJ.gguf
 
 Add `--lora ADAPTER.gguf` to load an adapter. We have not published a grounding adapter yet. How close the dot lands depends on the model and adapter you load.
 
-Qwen3.5-4B: serve its model and vision projector GGUFs with the same command.
+Qwen3.5-4B: `gravity run qwen3.5-4b` downloads the model (Q8_0) and its vision projector, checks both by sha256, and serves them at http://127.0.0.1:9931. To serve your own GGUFs, use the `gravity serve` command above.
 
 ## 2. Click
 
@@ -57,7 +57,7 @@ Qwen has three presets. `--preset fast` is the default:
 
 Measured on M3 Pro, f16 model, 3024×1964 desktop, idle server, median of 10 prompts ([gravity#123](https://github.com/astro-weights/gravity/pull/123)). Higher ScreenSpot-Pro score is better.
 
-Granite has no presets: `--preset fast` or `--preset balanced` with Granite exits 2.
+Granite has no presets: any `--preset` with Granite exits 2 ("--preset is for Qwen only").
 
 ## Permissions
 
