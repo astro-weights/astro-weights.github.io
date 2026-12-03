@@ -2,19 +2,23 @@
 
 `gravity click` is on `main` and ships in the next release. 0.1.5 does not have it, so you need a build of `main` until then.
 
-`gravity click "INSTRUCTION"` takes a screenshot of your main display and asks a running Granite Vision server where INSTRUCTION is. It then shows a red dot there. You press Return to click on the dot. It runs on macOS only.
+`gravity click "INSTRUCTION"` takes a screenshot of your main display and asks a running Granite Vision or Qwen3.5-4B server where INSTRUCTION is. It then shows a red dot there. You press Return to click on the dot. It runs on macOS only.
 
-## 1. Start a Granite Vision server
+## 1. Start a model server
 
 `gravity click` never starts a server. It sends the screenshot to one that is already running, at http://127.0.0.1:9931 unless you pass `--url`.
 
-The model is [ibm-granite/granite-vision-5.0-4b](https://huggingface.co/ibm-granite/granite-vision-5.0-4b) (Apache-2.0). Convert it with `convert_hf_to_gguf.py` from the gravity source: once with `--outtype f16` for the text model, then again with `--mmproj` added for the vision projector. Serve the two files:
+It picks a profile (prompt and answer format) from the model name the server reports: a name containing `qwen` gets the Qwen profile, any other name gets Granite. `--profile granite` or `--profile qwen` overrides.
+
+Granite: [ibm-granite/granite-vision-5.0-4b](https://huggingface.co/ibm-granite/granite-vision-5.0-4b) (Apache-2.0). Convert it with `convert_hf_to_gguf.py` from the gravity source: once with `--outtype f16` for the text model, then again with `--mmproj` added for the vision projector. Serve the two files:
 
 ```bash
 gravity serve -m MODEL.gguf --mmproj MMPROJ.gguf
 ```
 
 Add `--lora ADAPTER.gguf` to load an adapter. We have not published a grounding adapter yet. How close the dot lands depends on the model and adapter you load.
+
+Qwen3.5-4B: `gravity run qwen3.5-4b` downloads the model (Q8_0) and its vision projector, checks both by sha256, and serves them at http://127.0.0.1:9931. To serve your own GGUFs, use the `gravity serve` command above.
 
 ## 2. Click
 
@@ -37,7 +41,23 @@ gravity click --dry-run "the Save button"
 gravity click --show 5 "the Save button"
 ```
 
-`--dry-run` prints the model's reply, the box and the screen point as one JSON line, with no dot. `--show 5` shows the dot for 5 s, then exits.
+`--dry-run` prints one JSON line with no dot: the model's reply, `profile`, `preset`, the box (Granite only) and the screen `point`. `--show 5` shows the dot for 5 s, then exits.
+
+## Speed and precision
+
+By default `gravity click` asks twice: once on the whole screenshot, then on a zoomed-in crop around the first answer. The second pass lands more often on small targets and takes longer. `--no-zoom` asks once.
+
+Qwen has three presets. `--preset fast` is the default:
+
+| `--preset` | s/click | ScreenSpot-Pro |
+|---|---|---|
+| `fast` | 8.3 | 0.523 |
+| `balanced` | 13.7 | 0.609 |
+| `precise` | 40.6 | 0.671 |
+
+Measured on M3 Pro, f16 model, 3024×1964 desktop, idle server, median of 10 prompts ([gravity#123](https://github.com/astro-weights/gravity/pull/123)). Higher ScreenSpot-Pro score is better.
+
+Granite has no presets: any `--preset` with Granite exits 2 ("--preset is for Qwen only").
 
 ## Permissions
 
@@ -57,6 +77,9 @@ Release builds sign "Gravity Click" with the project's self-signed certificate, 
 | `--url URL` | server to ask (default http://127.0.0.1:9931) |
 | `--dry-run` | print the result as one JSON line; no dot, no click |
 | `--show SECONDS` | show the dot that long, then exit; never clicks |
+| `--no-zoom` | ask once; skip the zoomed second pass |
+| `--profile NAME` | `granite` or `qwen` (default: from the server's model name) |
+| `--preset NAME` | Qwen only: `fast` (default), `balanced` or `precise` |
 | `--image PNG` | use this image instead of a screenshot (tests) |
 | `--scale S` | pixels per screen point (tests, with `--image`) |
 
@@ -70,4 +93,4 @@ Release builds sign "Gravity Click" with the project's self-signed certificate, 
 | 1 | cancelled; nothing clicked |
 | 2 | usage error, no server at the URL, or the request failed |
 | 3 | permission missing |
-| 4 | the model's reply holds no box |
+| 4 | the model's reply holds no box (Granite) or point (Qwen) |
